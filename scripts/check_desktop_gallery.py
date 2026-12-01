@@ -18,10 +18,10 @@ homepage = (ROOT / "index.html").read_text(encoding="utf-8")
 homepage_section = re.search(r'<section class="desktop-showcase".*?</section>', homepage, re.S)
 if not homepage_section:
     raise SystemExit("homepage desktop showcase section is missing")
-homepage_grid = re.search(r'<div class="showcase-grid">(.*?)</div>\\s*<p class="showcase-note">', homepage_section.group(1), re.S)
+homepage_grid = re.search(r'<div class="showcase-grid">(.*?)</div>\s*<p class="showcase-note">', homepage_section.group(1), re.S)
 if not homepage_grid:
     raise SystemExit("homepage desktop showcase grid is not closed after its note")
-homepage_cards = re.findall(r'<article class="showcase-card(?:\\s+[^"]*)?"', homepage_grid.group(1))
+homepage_cards = re.findall(r'<article class="showcase-card(?:\s+[^"]*)?"', homepage_grid.group(1))
 if len(homepage_cards) != 6:
     raise SystemExit(f"homepage must place all six desktop cards inside one responsive grid; found {len(homepage_cards)}")
 for asset in (
