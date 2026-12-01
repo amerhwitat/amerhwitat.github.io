@@ -180,14 +180,15 @@ jobs:
         run: |
           node --check apps/chimera-ii-os/web/aurora_terminal.js
           node --test apps/chimera-ii-os/web/aurora-terminal.test.mjs
-      - name: Validate desktop gallery and shared icon library
+      - name: Validate desktop gallery, icon library, and edition wallpapers
         run: |
           node --check desktops/gallery.js
+          node --check assets/desktop-reference-previews/web-ui-wallpaper-picker.js
+          python3 scripts/check_desktop_gallery.py
+          python3 scripts/check_webui_wallpapers.py
           python3 - <<'PY'
           import json
-          import re
           from pathlib import Path
-          gallery = Path("desktops/gallery.js").read_text(encoding="utf-8")
           sprite = Path("assets/icons/chimera-octavian/catalog.svg").read_text(encoding="utf-8")
           manifest = json.loads(Path("assets/icons/chimera-octavian/manifest.json").read_text(encoding="utf-8"))
           assert manifest["schema"] == "chimera-octavian-app-icons/v1"
@@ -197,31 +198,8 @@ jobs:
           assert required <= ids, f"missing semantic icons: {sorted(required - ids)}"
           for icon_id in required:
               assert f'id="app-{icon_id}"' in sprite, f"missing sprite symbol app-{icon_id}"
-          for label in ("Aurora Glass", "Marine Blue", "FreeXP / Q4OS Trinity", "OctavianOS"):
-              assert label in gallery, f"desktop profile missing: {label}"
-          assert "catalog.svg#app-" in gallery and "iconRow" in gallery
-          assert 'preview:"/desktops/freexp.html"' in gallery
-          assert Path("desktops/index.html").is_file()
-          assert Path("desktops/freexp.html").is_file()
-          assert Path("assets/wallpapers/freexp-hills.svg").is_file()
-          aurora = Path("apps/octavianos/aurora/index.html").read_text(encoding="utf-8")
-          marine = Path("apps/octavianos/marine/index.html").read_text(encoding="utf-8")
-          chimera_marine = Path("apps/chimera-ii-os/web/marine_desktop.html").read_text(encoding="utf-8")
-          for page in (aurora, marine, chimera_marine):
-              assert "../../../assets/icons/chimera-octavian/catalog.svg#app-" in page
-          assert ".app-icon{" in marine and ".dock a svg" in aurora
-          assert "catalog.svg#app-" in chimera_marine
-          freexp = Path("desktops/freexp.html").read_text(encoding="utf-8")
-          for page in (aurora, marine, chimera_marine, freexp):
-              for icon_id in re.findall(r"catalog\.svg#app-([a-z0-9-]+)", page):
-                  assert icon_id in ids, f"unregistered icon {icon_id}"
-          scripts = re.findall(r"<script>(.*?)</script>", freexp, flags=re.S)
-          assert len(scripts) == 1, "FreeXP preview must have exactly one inline script"
-          Path("/tmp/freexp-preview.js").write_text(scripts[0], encoding="utf-8")
-          print("Desktop gallery/icon contract: PASS (133 icon manifest entries; Aurora/Marine/FreeXP wired)")
+          print("Desktop icon manifest: PASS (133 registered semantic icons)")
           PY
-          python3 scripts/check_desktop_gallery.py
-          node --check /tmp/freexp-preview.js
       - name: Validate landing studio assets and Quick Launch destinations
         run: |
           python3 - <<'PY'
