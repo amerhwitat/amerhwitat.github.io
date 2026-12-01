@@ -108,7 +108,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate desktop edition wallpapers and homepage hero
-        run: python3 scripts/check_desktop_wallpapers.py
+        run: |
+          python3 scripts/check_desktop_wallpapers.py
+          node --check assets/desktop-reference-previews/web-ui-wallpaper-picker.js
       - name: Build OctavianOS React web companion
         run: |
           set -euo pipefail
