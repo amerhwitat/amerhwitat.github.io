@@ -6,6 +6,7 @@ if(!desktop)return;
 const group=data.groups.find(g=>g.id===desktop);
 if(!group)return;
 const records=data.forDesktop(desktop);
+if(desktop==='freewin11')records.unshift({id:'freewin11-blue-glass',label:'FreeWin11 · Blue Glass',asset:'/assets/wallpapers/freewin11-blue-glass.svg',primary_edition:'shared'});
 if(!records.length)return;
 const target=document.querySelector('[data-wallpaper-target]');
 const button=document.querySelector('[data-wallpaper-button]');
@@ -47,5 +48,5 @@ document.addEventListener('click',event=>{
     button.setAttribute('aria-expanded','false');
   }
 });
-apply(records.find(record=>record.id===group.default)||records[0],false);
+apply(records.find(record=>record.id===(desktop==='freewin11'?'freewin11-blue-glass':group.default))||records[0],false);
 })();
