@@ -1,69 +1,78 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Evidence-based Koronos engineering and release status, 23 November 2026.">
-<meta name="theme-color" content="#07111f"><title>ChimeraIIOS &amp; OctavianOS — Verified status</title><style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Evidence-based Chimera II OS, Koronos and desktop engineering status, updated 1 December 2026.">
+<title>Chimera II OS — Engineering & Release Status</title>
+<style>
 :root{color-scheme:dark;--bg:#07111f;--panel:#102137;--line:#29465e;--ink:#e8f3ff;--muted:#aec4d8;--cyan:#8be6ff;--green:#9be3b1;--amber:#ffd18b;--red:#ff9b9b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#173b59 0,transparent 42%),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-main{width:min(1160px,calc(100% - 32px));margin:auto;padding:clamp(24px,5vw,56px) 0}a{color:var(--cyan)}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:.3rem 0 1rem}h2{font-size:1.25rem;margin:1.6rem 0 .7rem}
-.eyebrow{color:var(--cyan);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.decision{border:1px solid #80643a;background:#2a2418;border-radius:16px;padding:18px;margin:24px 0}.decision strong{color:var(--amber);font-size:1.15rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:18px 0}.card{background:linear-gradient(145deg,#132941,#0c1929);border:1px solid var(--line);border-radius:14px;padding:18px}.card p{margin:.4rem 0}
-.tag{display:inline-block;border:1px solid #416c55;color:var(--green);border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:700}.tag.warn{border-color:#80643a;color:var(--amber)}.tag.bad{border-color:#815052;color:var(--red)}
-.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:14px 0 26px}table{border-collapse:collapse;width:100%;min-width:760px;background:#0c1929}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}th{color:var(--cyan);background:#132941;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}td{color:var(--muted)}td:first-child{color:var(--ink);font-weight:650}
-code{overflow-wrap:anywhere;color:#d9f3ff}.note{border-left:3px solid var(--amber);padding:8px 14px;background:#171f2a}footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--muted);font-size:.9rem}
-</style></head>
+main{width:min(1120px,calc(100% - 32px));margin:auto;padding:clamp(24px,5vw,56px) 0}a{color:var(--cyan)}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:.3rem 0 1rem}h2{font-size:1.25rem;margin:1.7rem 0 .7rem}.eyebrow{color:var(--cyan);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,#132941,#0c1929);border-radius:15px;padding:18px;margin:16px 0}.decision{border-color:#815052;background:#251b23}.decision strong{color:var(--red);font-size:1.1rem}.pending{border-color:#80643a}.pending strong{color:var(--amber)}.good{color:var(--green)}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}.card{background:linear-gradient(145deg,#132941,#0c1929);border:1px solid var(--line);border-radius:14px;padding:17px}.card h3{margin:0 0 6px;font-size:1rem}.card p{margin:.35rem 0;color:var(--muted)}
+table{border-collapse:collapse;width:100%;min-width:690px;background:#0c1929}th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}th{color:var(--cyan);background:#132941;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}td{color:var(--muted)}td:first-child{color:var(--ink);font-weight:650}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:12px 0 24px}
+code{overflow-wrap:anywhere;color:#d9f3ff}.tag{display:inline-block;border:1px solid #80643a;color:var(--amber);border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:700}.tag.ok{border-color:#416c55;color:var(--green)}.note{border-left:3px solid var(--amber);padding:8px 14px;background:#171f2a;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
 <body><main>
-<p class="eyebrow">ChimeraIIOS · Koronos · OctavianOS · LinuxKoronos</p>
+<p class="eyebrow">ChimeraIIOS · Koronos · Aurora · OctavianOS · LinuxKoronos</p>
 <h1>Engineering &amp; release status</h1>
-<p>Evidence snapshot: 23 November 2026. Builds, smoke probes, native runtime gates and production certification are reported separately. All links point to exact commits, runs and archived traces.</p>
+<p class="muted">Evidence snapshot: 1 December 2026. This page separates source changes, CI checks, emulator interaction, hosted desktops and production acceptance. A passing build or probe is not silently promoted into a production claim.</p>
 
-<section class="decision">
-<strong>FINAL RELEASE DISPOSITION — PRODUCTION BLOCKED</strong>
-<p>Production remains blocked and no production ISO has been certified or published. Probe, component-build, hosted and harness results are engineering evidence only and are not promoted into production acceptance. The <a href="apps/chimera-ii-os/web/final-release-disposition.html">final release disposition</a> is authoritative. PRs #320 and #321, all related OctavianOS PRs and LinuxKoronos #7 remain open and unmerged.</p>
+<section class="panel decision">
+<strong>PRODUCTION RELEASE BLOCKED</strong>
+<p>The full native OS is not yet production-accepted. No production-certified ISO is published. The native filesystem/process lifecycle, durable installer, recovery postconditions, installed-root boot, and native Koronos graphical session remain incomplete or unverified.</p>
+<p>Authoritative source work: <a href="https://github.com/amerhwitat/ChimeraIIOS/pull/349">ChimeraIIOS PR #349</a> (open, draft, unmerged), current head <code>1387d43f14e4ff105e1097629d29673b2a73a480</code>.</p>
 </section>
 
-<h2>Final release disposition</h2>
-<div class="wrap"><table><thead><tr><th>Production requirement</th><th>Status</th></tr></thead><tbody>
-<tr><td>Real context switching and timer preemption</td><td>Incomplete</td></tr>
-<tr><td>AP startup and measured SMP overlap</td><td>Incomplete</td></tr>
-<tr><td>Persistent VFS and storage</td><td>Incomplete</td></tr>
-<tr><td>Persistent PID 1 and process supervision</td><td>Incomplete</td></tr>
-<tr><td>Installed-root handoff</td><td>Incomplete</td></tr>
-<tr><td>Durable installer and recovery</td><td>Incomplete</td></tr>
-<tr><td>Complete native desktop sessions</td><td>Unverified</td></tr>
-<tr><td>Full command and ISA conformance</td><td>Incomplete</td></tr>
-<tr><td>Six-case production certification on one immutable ISO</td><td>Not achieved</td></tr>
-</tbody></table></div>
-<p class="note">These statuses are authoritative. Passing probes, component builds, hosted checks and harness runs do not change any row. See the <a href="apps/chimera-ii-os/web/final-release-disposition.html">final release disposition</a> page for the full record.</p>
+<h2>Boot choices and current behavior</h2>
+<div class="grid">
+ <article class="card"><h3>Graphical default — Aurora Linux Live</h3><p>When the hosted Linux payload is embedded, GRUB places <code>linux-aurora</code> first and defaults to it. The menu also exposes Jasper, Gates/Aurora and Classic X/Openbox profiles.</p><p><span class="tag ok">Hosted GUI target</span></p></article>
+ <article class="card"><h3>Native Koronos Live Terminal</h3><p>Selectable as <code>aurora-live</code>. It boots Koronos, its Live initramfs and the ring-3 Live init probe/console path. It is a text console, not a graphical desktop.</p><p><span class="tag">Probe/runtime work in progress</span></p></article>
+ <article class="card"><h3>Installer</h3><p>Selectable as <code>install</code> when the installer contracts are staged. Current native target is an installer planning terminal; disk writes are deliberately disabled.</p><p><span class="tag">Not a durable installer</span></p></article>
+ <article class="card"><h3>Recovery</h3><p>Selectable as <code>recovery</code>. The canonical Recovery menu stages the ring-3 target, Recovery initramfs and manifest. The BusyBox recovery console provides diagnostic and explicitly-confirmed repair commands.</p><p><span class="tag">QEMU keyboard re-verification pending</span></p></article>
+</div>
+<p class="note">The hosted Linux GUI is not a native Koronos compositor. GRUB's menu and wallpaper do not prove that Koronos owns a framebuffer or has a native pointer/window-system stack.</p>
 
-<h2>Ordered native gates (probe / harness evidence only)</h2>
-<div class="wrap"><table><thead><tr><th>Gate</th><th>Result</th><th>Measured evidence</th></tr></thead><tbody>
-<tr><td>1 · Context switch / timer preemption</td><td><span class="tag">PASS</span></td><td>Assembly save/restore through <code>koronos_preempt_current_ctx</code>; PIT divisor 11932; <code>task_A_iterations=8</code>, <code>task_B_iterations=8</code>, <code>timer_preemptions=396</code>, <code>context_switches=399</code>, <code>interleavings=15</code>, <code>guard_failures=0</code>, order <code>BABABABABABABABA</code>. <a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/45245082720">CI run 45245082720</a>.</td></tr>
-<tr><td>2 · AP / SMP</td><td><span class="tag">PASS</span></td><td>Real x2APIC INIT/SIPI; copied SIPI trampoline at physical <code>0x7000</code>; per-AP stack; <code>bsp_apic_id=0</code>, <code>ap_apic_id=1</code>, <code>ap_online=1</code>, <code>overlap_samples=256</code>, <code>ap_saw_bsp_rounds=256</code>, <code>tsc_overlap=1</code>, <code>[SMP ] SELFTEST PASS</code>.</td></tr>
-<tr><td>3 · Block I/O / VFS / PID 1</td><td><span class="tag">PASS</span></td><td><code>devid=0x1001</code>, <code>bar0=0xC001</code>, <code>queue_size=256</code>, <code>block_sectors=16384</code>, <code>mounted=1</code>, <code>child_progress=1000</code>, <code>child_exit_status=7</code>, <code>reaped_pid=2</code>, <code>reaped_status=7</code>, <code>zombies_after_reap=0</code>, <code>[NST ] SELFTEST PASS</code>.</td></tr>
-<tr><td>4 · Installed root / installer / recovery</td><td><span class="tag">PASS</span></td><td><code>JOURNAL WRITE PASS</code>, <code>JOURNAL COMMIT PASS</code>, <code>INSTALLED ROOT WRITTEN</code>, <code>INSTALLED ROOT HANDOFF PASS</code>, <code>CRASH SIMULATION PASS</code>, <code>JOURNAL ROLLBACK PASS</code>, <code>SUPERBLOCK REPAIR PASS</code>, <code>FILESYSTEM REPAIR PASS</code>, <code>ROOT VERIFY PASS</code>, <code>ROLLBACK VERIFY PASS</code>, <code>REPAIR VERIFY PASS</code>.</td></tr>
-</tbody></table></div>
-<p class="note">These results are probe/harness evidence, not production acceptance. The gates were executed in order on exact branch head <code>0a97132f90246b1208405a554180207dbfe60055</code>. Productionized runners are <code>tools/runtime/check-koronos-preemption.sh</code>, <code>check-koronos-smp.sh</code>, <code>check-koronos-native-stack.sh</code> and <code>check-koronos-install-recovery.sh</code>.</p>
-
-<h2>Six-case probe matrix (not production certification)</h2>
-<p>One GRUB-hybrid ISO, SHA-256 <code>9e193ab55b0e37c0969fe5fd86ca38a92246eb8c9c3035e22f6b9d61a9c939d6</code>, was booted for all six cases. Each case records the exact QEMU command line, firmware identity, serial and kernel debugcon traces, disk fixture hash, ISO hash and exit code. The unchanged fail-closed verifier required a CPL-3-origin init syscall followed by a matching non-zero PID readiness marker after <code>[KRN ] KORONOS READY</code>.</p>
-<div class="wrap"><table><thead><tr><th>Case</th><th>Firmware</th><th>GRUB index</th><th>Exit</th><th>Handoff</th></tr></thead><tbody>
-<tr><td>Live</td><td>SeaBIOS (QEMU default)</td><td>0</td><td>0</td><td>PASS</td></tr>
-<tr><td>Installer</td><td>SeaBIOS (QEMU default)</td><td>2</td><td>0</td><td>PASS</td></tr>
-<tr><td>Recovery</td><td>SeaBIOS (QEMU default)</td><td>5 → recovery.cfg default 0</td><td>0</td><td>PASS</td></tr>
-<tr><td>Live</td><td>OVMF 2025.11-3ubuntu7.3</td><td>0</td><td>0</td><td>PASS</td></tr>
-<tr><td>Installer</td><td>OVMF 2025.11-3ubuntu7.3</td><td>2</td><td>0</td><td>PASS</td></tr>
-<tr><td>Recovery</td><td>OVMF 2025.11-3ubuntu7.3</td><td>5 → recovery.cfg default 0</td><td>0</td><td>PASS</td></tr>
-</tbody></table></div>
-<p>Archived evidence: <a href="/evidence/koronos-immutable-iso-six-case-2026-11-23/MANIFEST.json">manifest and per-file hashes</a> · <a href="/evidence/koronos-immutable-iso-six-case-2026-11-23/summary.json">six-case summary</a>. Production runner: <code>tools/runtime/check-release-firmware-matrix.py</code>; CI workflow: <a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/45261895228">run 45261895228</a>. Recovery uses a chained GRUB submenu, so its trace includes a second Enter selection.</p>
-
-<h2>Supporting gates and honest limits</h2>
-<div class="wrap"><table><thead><tr><th>Area</th><th>Verified result</th><th>Limit / interpretation</th></tr></thead><tbody>
-<tr><td>OctavianOS upstream sync</td><td><a href="https://github.com/amerhwitat/OctavianOS/actions/runs/45242689966">Run 45242689966</a> passed with exact <code>UPSTREAM_REVISION=ad15e5ed…</code>; strict parity compared 2963 upstream files and 2963 vendored files with empty missing/extra/different lists. PR <a href="https://github.com/amerhwitat/OctavianOS/pull/42">#42</a> is open.</td><td>Path/content parity is not boot proof. Hosted runtime smoke tests passed on PR head; native userspace verification was skipped. PR remains unmerged.</td></tr>
-<tr><td>LinuxKoronos hosted ISO</td><td>PR <a href="https://github.com/amerhwitat/LinuxKoronos/pull/7">#7</a> open; <a href="https://github.com/amerhwitat/LinuxKoronos/actions/runs/45231941788">run 45231941788</a> built a bootable Debian live hybrid ISO, digest <code>a947699b5c29c3cf6191b8c4140a7494c1f53cd7dbe77fc493fdf4d2687ecc9e</code>, artifact ZIP digest <code>59e45b5bc2e6ebfae26d7108b272d0b74315d6b06cf7b663367e1c8d5af5f0f3</code>.</td><td>This embeds <code>koronos-host</code> in a Debian image. It is a Linux-hosted runtime adapter, not a freestanding native Koronos kernel ISO.</td></tr>
-<tr><td>Integration suites</td><td>Three suites passed locally: integration contracts/services/catalog <code>6 passed</code>; provenance <code>20 records</code>; open-source matrix <code>10 bindings</code>.</td><td>Local hosted validation is kept distinct from native acceptance.</td></tr>
-<tr><td>Four desktop profiles</td><td><a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/45259231449">Run 45259231449</a> validated <code>aurora</code>, <code>marine</code>, <code>freexp</code>, <code>freewin11</code> session manifests and ran headless GTK self-tests for all four; invalid profile rejected.</td><td>These are build/self-test results, not native graphics, input, compositor and session-health evidence.</td></tr>
-<tr><td>Commands / ISA</td><td><a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/45259009424">Command runtime run</a> passed with 4144 command rows (15 native, 53 builtins, provider-required remainder) and an imported artifact bundle. <a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/45259225846">ISA toolchain run</a> passed; catalog contains 1613 forms across 15 architectures with sourced encoding masks.</td><td>Official ISA conformance is explicitly <code>not-run</code>; <code>conformance_tested=0</code> and <code>not_implemented=1613</code>. Catalog presence is not a provider binary or semantic conformance proof. Complete command/ISA conformance evidence is therefore absent.</td></tr>
+<h2>Latest implementation changes</h2>
+<div class="scroll"><table><thead><tr><th>Change</th><th>Commit / evidence</th><th>Status</th></tr></thead><tbody>
+<tr><td>Website desktop gallery</td><td><a href="https://github.com/amerhwitat/amerhwitat.github.io/commit/3b9998d98b84e76e430c1474358f2bb5dd797afe">Website commit 3b9998d</a>: neutral gallery artwork fallback, safe optional-icon failure behavior, async image decoding, HTTPS Openbox provider link.</td><td><span class="tag ok">Pushed to main</span></td></tr>
+<tr><td>Recovery console entrypoint</td><td><a href="https://github.com/amerhwitat/ChimeraIIOS/commit/0b47e1c5d56aa2d29d75bbd5561459655b6dfff8">Commit 0b47e1c</a>: shebang moved to line one and shell helper changed to POSIX test syntax.</td><td><span class="tag">CI pending</span></td></tr>
+<tr><td>Canonical Recovery menu staging</td><td><a href="https://github.com/amerhwitat/ChimeraIIOS/commit/02097e4543fac004869345c2ca8150183706a98e">Commit 02097e4</a>: ISO layout now copies the canonical Recovery menu instead of generating the older kernel-only rescue stub.</td><td><span class="tag">CI pending</span></td></tr>
+<tr><td>Recovery regression guard</td><td><a href="https://github.com/amerhwitat/ChimeraIIOS/commit/803cf878b6452e79eb0a6229fdf63d7c62a46de6">Commit 803cf87</a>: test asserts canonical menu staging and validates the recovery script with <code>sh -n</code>.</td><td><span class="tag">CI pending</span></td></tr>
+<tr><td>Live terminal keyboard harness</td><td><a href="https://github.com/amerhwitat/ChimeraIIOS/commit/1387d43f14e4ff105e1097629d29673b2a73a480">Commit 1387d43</a>: Live terminal help/PID/echo input is injected as emulated PS/2 keyboard events; COM1 remains the output transcript.</td><td><span class="tag">Full ISO run pending</span></td></tr>
 </tbody></table></div>
 
-<footer>Published from verified CI runs and archived traces on 23 November 2026. Hosted Linux validation, browser artwork, headless desktop self-tests, native Koronos runtime gates and production certification are distinct claims. Source links remain authoritative for live state.</footer>
+<h2>Build and runtime verification</h2>
+<div class="panel pending">
+<strong>Latest full-ISO run on the preceding head failed at interactive Live input.</strong>
+<p>Run <a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/46605547090">46605547090</a> successfully composed the ISO, validated target payloads/artwork and passed the initial QEMU Koronos boot smoke. It reached ring-3 Live PID 1 and emitted <code>[PTY] PTY_FD_SELFTEST PASS</code>, then timed out waiting for the Live <code>help</code> response after the harness sent input over COM1. Recovery/Installer keyboard steps were skipped. The uploaded artifact was only 276 bytes of metadata/checksum material, not a usable ISO.</p>
+<p>The harness now uses QEMU's emulated PS/2 keyboard for Live commands. The new full-ISO run is <a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/46608306856">46608306856</a>; it was pending at this snapshot. Do not treat the preceding run as a Live terminal pass.</p>
+</div>
+<div class="scroll"><table><thead><tr><th>Gate</th><th>Latest known result</th><th>Scope boundary</th></tr></thead><tbody>
+<tr><td>Kernel build and ELF/process unit tests</td><td>Passed on preceding head <code>54d87176...</code>.</td><td>Build and unit tests; not proof of a complete OS.</td></tr>
+<tr><td>PTY transport, process-owned descriptors and Linux ioctl self-test</td><td><code>PTY_FD_SELFTEST PASS</code> observed in full-ISO serial trace.</td><td>PTY syscall/line-discipline self-test; no fork/exec, blocking wait queues, job control or POSIX shell.</td></tr>
+<tr><td>Hosted Linux desktop payload</td><td>Build and payload/artwork validation passed in run <code>46605547090</code>.</td><td>Hosted Linux/Aurora GUI; not native Koronos graphics.</td></tr>
+<tr><td>Native CPU gates</td><td>Separate preemption, SMP and native-stack jobs passed on preceding head.</td><td>Targeted gate tests; production scheduler and full six-case acceptance remain separate.</td></tr>
+<tr><td>Recovery / Installer PS/2 keyboard round trip</td><td>Not completed in failed full-ISO run; pending on current head.</td><td>Must be tested on the composed ISO, not inferred from source or host tests.</td></tr>
+<tr><td>Six-case immutable production matrix</td><td>Not production-certified.</td><td>Probe/handoff evidence cannot replace production manifests and durable postconditions.</td></tr>
+</tbody></table></div>
+
+<h2>Remaining production blockers</h2>
+<div class="scroll"><table><thead><tr><th>Requirement</th><th>Disposition</th></tr></thead><tbody>
+<tr><td>Native Koronos GUI compositor, framebuffer ownership and pointer/keyboard event stack</td><td>Incomplete / unverified</td></tr>
+<tr><td>General persistent VFS, block-device filesystem integration and installed root</td><td>Incomplete</td></tr>
+<tr><td>Persistent PID 1, process spawn/exec, blocking TTY reads and supervision</td><td>Incomplete</td></tr>
+<tr><td>Durable installer writes, reboot persistence and rollback</td><td>Not accepted; current Installer is planning-only</td></tr>
+<tr><td>Recovery repair/rollback postconditions on real disk fixtures</td><td>Not accepted</td></tr>
+<tr><td>Complete command and ISA conformance</td><td>Incomplete</td></tr>
+<tr><td>Six-case production certification on one immutable ISO with signed/hash-bound evidence</td><td>Not achieved</td></tr>
+</tbody></table></div>
+
+<h2>Reference and provenance policy</h2>
+<p>Windows 2000 assembly notes are used only as historical architecture references for trap frames, dispatch/context ownership and APC-related invariants. Linux v7.2.2 is pinned to upstream commit <code>52c36105f76e96b638152a42e735f2e7767ed946</code> for reproducible study of input, TTY, scheduler and framebuffer architecture. Implementations in Koronos remain clean-room; proprietary Windows code and GPL Linux code are not copied into Koronos. Linux's input architecture separates hardware-facing drivers from event consumers, a useful model for a normalized event interface; see the <a href="https://github.com/torvalds/linux/blob/master/Documentation/input/input.rst">Linux input subsystem documentation</a>.</p>
+
+<footer>Updated 1 December 2026. Source changes are pushed, but live GitHub Pages deployment and current-head QEMU results must be checked independently. <a href="/">Return to portfolio</a> · <a href="/desktops/">Desktop gallery</a> · <a href="https://github.com/amerhwitat/ChimeraIIOS/pull/349">ChimeraIIOS PR #349</a>.</footer>
 </main></body></html>
