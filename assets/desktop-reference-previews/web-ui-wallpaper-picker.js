@@ -27,9 +27,20 @@ options.innerHTML=sections.map(primary=>{
 options.querySelectorAll('img').forEach(img=>{img.addEventListener('error',()=>{img.style.display='none';img.parentElement.style.background='linear-gradient(135deg,#12304b,#246b91 52%,#13243e)';},{once:true});});
 function notify(message){status.textContent=message;status.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>status.classList.remove('show'),2200)}
 function apply(record,announce){
-  target.style.backgroundImage='url("'+record.asset+'"),url("'+(wallpaperFallbacks[desktop]||wallpaperFallbacks.aurora)+'"),linear-gradient(135deg,#12304b,#246b91 52%,#13243e)';
+  const fallback=wallpaperFallbacks[desktop]||wallpaperFallbacks.aurora;
+  const probe=new Image();
+  probe.onload=()=>{
+    target.style.backgroundImage='url("'+record.asset+'"),url("'+fallback+'"),linear-gradient(135deg,#12304b,#246b91 52%,#13243e)';
+    target.dataset.wallpaperActive=record.id;
+    if(announce)notify('Wallpaper applied: '+record.label);
+  };
+  probe.onerror=()=>{
+    target.style.backgroundImage='url("'+fallback+'"),linear-gradient(135deg,#12304b,#246b91 52%,#13243e)';
+    target.dataset.wallpaperActive='edition-fallback';
+    if(announce)notify('Using the edition fallback wallpaper for '+record.label);
+  };
+  probe.src=record.asset;
   options.querySelectorAll('[data-wallpaper]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.wallpaper===record.id)));
-  if(announce)notify('Concept background applied: '+record.label);
 }
 button.setAttribute('aria-expanded','false');
 button.addEventListener('click',()=>{
