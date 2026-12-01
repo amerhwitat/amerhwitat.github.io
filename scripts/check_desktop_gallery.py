@@ -36,6 +36,18 @@ for asset in (
         raise SystemExit(f"homepage desktop showcase artwork is missing: {asset}")
 if "Koronos native GUI · not yet verified" not in homepage:
     raise SystemExit("homepage must distinguish desktop previews from native GUI acceptance")
+for surface in (
+    "desktops/freewin11.html",
+    "desktops/freexp.html",
+    "apps/octavianos/aurora/index.html",
+    "apps/octavianos/marine/index.html",
+    "apps/chimera-ii-os/web/desktop_experiences.html",
+):
+    surface_text = (ROOT / surface).read_text(encoding="utf-8")
+    if "/assets/desktop-reference-previews/desktop-tactile-controls.css" not in surface_text:
+        raise SystemExit(f"shared tactile controls stylesheet is not linked by {surface}")
+if not (ROOT / "assets/desktop-reference-previews/desktop-tactile-controls.css").is_file():
+    raise SystemExit("shared tactile controls stylesheet is missing")
 dashboard = (ROOT / "apps/chimera-ii-os/web/release-closure-dashboard.html").read_text(encoding="utf-8")
 ids = re.findall(r'\{id:"([^"]+)"', text)
 if len(ids) < 48:
