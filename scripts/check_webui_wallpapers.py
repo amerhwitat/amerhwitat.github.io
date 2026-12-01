@@ -44,8 +44,15 @@ for desktop, spec in surfaces.items():
         raise SystemExit(f"{desktop}: wallpaper asset does not exist: {spec['wallpaper']}")
     if spec["wallpaper"] not in page and spec["wallpaper"] not in picker:
         raise SystemExit(f"{desktop}: correct wallpaper is not referenced by page or picker")
-    if "native Koronos disconnected" in page:
-        raise SystemExit(f"{desktop}: misleading native-session disconnect warning remains")
+    stale_session_copy = (
+        "native Koronos disconnected",
+        "native Koronos launch is not connected",
+        "native Koronos provider is not connected",
+        "not a native Koronos session",
+        "native Koronos session not yet accepted",
+    )
+    if any(message in page.lower() for message in stale_session_copy):
+        raise SystemExit(f"{desktop}: stale native-session error wording remains")
     if desktop not in mapping or desktop not in picker:
         raise SystemExit(f"{desktop}: mapping/picker has no edition-specific record")
     if desktop == "freewin11" and "freewin11-blue-glass" not in picker:
