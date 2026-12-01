@@ -24,7 +24,7 @@ code{overflow-wrap:anywhere;color:#d9f3ff}.tag{display:inline-block;border:1px s
 <section class="panel decision">
 <strong>PRODUCTION RELEASE BLOCKED</strong>
 <p>The full native OS is not yet production-accepted. No production-certified ISO is published. The native filesystem/process lifecycle, durable installer, recovery postconditions, installed-root boot, and native Koronos graphical session remain incomplete or unverified.</p>
-<p>Authoritative source work: <a href="https://github.com/amerhwitat/ChimeraIIOS/pull/349">ChimeraIIOS PR #349</a> (open, draft, unmerged), current head <code>4f124762c3e145fec66a6b10152fa0e8e846a99c</code>.</p>
+<p>Authoritative source work: <a href="https://github.com/amerhwitat/ChimeraIIOS/pull/349">ChimeraIIOS PR #349</a> (open, draft, unmerged), current head <code>1e211a70b3bfe203c6a3bb6bab689f0fa5564eac</code>.</p>
 </section>
 
 <h2>Boot choices and current behavior</h2>
@@ -43,13 +43,14 @@ code{overflow-wrap:anywhere;color:#d9f3ff}.tag{display:inline-block;border:1px s
 <tr><td>Canonical Recovery menu staging</td><td><a href="https://github.com/amerhwitat/ChimeraIIOS/commit/02097e4543fac004869345c2ca8150183706a98e">Commit 02097e4</a>: ISO layout now copies the canonical Recovery menu instead of generating the older kernel-only rescue stub.</td><td><span class="tag">CI pending</span></td></tr>
 <tr><td>Recovery regression guard</td><td><a href="https://github.com/amerhwitat/ChimeraIIOS/commit/803cf878b6452e79eb0a6229fdf63d7c62a46de6">Commit 803cf87</a>: test asserts canonical menu staging and validates the recovery script with <code>sh -n</code>.</td><td><span class="tag">CI pending</span></td></tr>
 <tr><td>Live terminal keyboard harness</td><td><a href="https://github.com/amerhwitat/ChimeraIIOS/commit/1387d43f14e4ff105e1097629d29673b2a73a480">Commit 1387d43</a>: Live terminal help/PID/echo input is injected as emulated PS/2 keyboard events; COM1 remains the output transcript.</td><td><span class="tag">Full ISO run pending</span></td></tr>
+<tr><td>Interactive target/harness regression tests</td><td><a href="https://github.com/amerhwitat/ChimeraIIOS/commit/1e211a70b3bfe203c6a3bb6bab689f0fa5564eac">Commit 1e211a7</a>: adds static guards for Recovery/Installer prompts and prevents the Live test from reverting to COM1 command input.</td><td><span class="tag">CI queued</span></td></tr>
 </tbody></table></div>
 
 <h2>Build and runtime verification</h2>
 <div class="panel pending">
 <strong>Latest full-ISO run on the preceding head failed at interactive Live input.</strong>
 <p>Run <a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/46605547090">46605547090</a> successfully composed the ISO, validated target payloads/artwork and passed the initial QEMU Koronos boot smoke. It reached ring-3 Live PID 1 and emitted <code>[PTY] PTY_FD_SELFTEST PASS</code>, then timed out waiting for the Live <code>help</code> response after the harness sent input over COM1. Recovery/Installer keyboard steps were skipped. The uploaded artifact was only 276 bytes of metadata/checksum material, not a usable ISO.</p>
-<p>The harness now uses QEMU's emulated PS/2 keyboard for Live commands. The new full-ISO run is <a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/46608720695">46608720695</a>; it was pending at this snapshot. Do not treat the preceding run as a Live terminal pass.</p>
+<p>The harness now uses QEMU's emulated PS/2 keyboard for Live commands. The new full-ISO run is <a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/46608902491">46608902491</a>; it was pending at this snapshot. Do not treat the preceding run as a Live terminal pass.</p>
 </div>
 <div class="scroll"><table><thead><tr><th>Gate</th><th>Latest known result</th><th>Scope boundary</th></tr></thead><tbody>
 <tr><td>Kernel build and ELF/process unit tests</td><td>Passed on preceding head <code>54d87176...</code>.</td><td>Build and unit tests; not proof of a complete OS.</td></tr>
