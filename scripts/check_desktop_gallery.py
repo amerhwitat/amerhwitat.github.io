@@ -382,7 +382,15 @@ rendered_source = re.compile(r'(?:src|href)\s*=\s*["\']/assets/desktop-icons/sli
 css_source = re.compile(r'url\(\s*["\']?/assets/desktop-icons/slices/')
 for rel_usage in icon_usage:
     usage_text = (ROOT / rel_usage).read_text(encoding="utf-8")
-    if "/assets/desktop-icons/beveled/" not in usage_text:
+    sprite_surfaces = {
+        "apps/chimera-ii-os/web/desktop_experiences.html",
+        "desktops/freewin11.html",
+        "desktops/freexp.html",
+    }
+    if rel_usage in sprite_surfaces:
+        if "catalog.svg#app-" not in usage_text:
+            raise SystemExit(f"shared beveled icon sprite is not used in {rel_usage}")
+    elif "/assets/desktop-icons/beveled/" not in usage_text:
         raise SystemExit(f"beveled icons are not used in {rel_usage}")
     if rendered_source.search(usage_text) or css_source.search(usage_text):
         raise SystemExit(f"source slices are still rendered in {rel_usage}")
