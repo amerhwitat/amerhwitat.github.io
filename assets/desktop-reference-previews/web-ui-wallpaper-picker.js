@@ -21,9 +21,10 @@ options.innerHTML=sections.map(primary=>{
   const list=records.filter(record=>record.primary_edition===primary);
   return '<div class="webui-wallpaper-section">'+esc(sectionLabels[primary]||primary)+'</div>'+list.map(record=>'<button type="button" data-wallpaper="'+esc(record.id)+'" aria-pressed="false"><img loading="lazy" src="'+esc(record.asset)+'" alt=""><span>'+esc(record.label)+'</span></button>').join('');
 }).join('');
+options.querySelectorAll('img').forEach(img=>{img.addEventListener('error',()=>{img.style.display='none';img.parentElement.style.background='linear-gradient(135deg,#12304b,#246b91 52%,#13243e)';},{once:true});});
 function notify(message){status.textContent=message;status.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>status.classList.remove('show'),2200)}
 function apply(record,announce){
-  target.style.backgroundImage='url("'+record.asset+'")';
+  target.style.backgroundImage='url("'+record.asset+'"),linear-gradient(135deg,#12304b,#246b91 52%,#13243e)';
   options.querySelectorAll('[data-wallpaper]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.wallpaper===record.id)));
   if(announce)notify('Concept background: '+record.label+' · no native session claim');
 }
