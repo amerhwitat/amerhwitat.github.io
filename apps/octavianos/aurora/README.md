@@ -13,7 +13,7 @@ Aurora's exact product name remains **Aurora Wayland Glass Desktop**. This direc
 
 ## Wallpaper
 
-The prototype uses a remotely hosted Unsplash aurora-over-ocean photo. Source and license are documented in ../artwork/README.md and ../artwork/wallpapers.json. The production build should vendor and checksum approved wallpaper files through the existing artwork contract so the desktop works offline. Do not use the obsolete aurora-background.jpg scheme.
+The prototype now uses the edition-owned, repository-hosted wallpaper `assets/octavian-octopus-aurora.svg` as its default background. It is loaded locally (no third-party image host required), scales with `cover`, and remains available offline. The shared wallpaper picker also offers the supplied concept backgrounds. The native compositor/session integration is still separate from this browser preview.
 
 ## Runtime status
 
