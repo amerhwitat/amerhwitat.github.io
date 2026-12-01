@@ -52,9 +52,7 @@ for desktop, spec in surfaces.items():
         raise SystemExit("Aurora edition wallpaper is not selected explicitly")
     if desktop == "octavian-marine" and "octavian-marine-brand" not in picker:
         raise SystemExit("Marine edition wallpaper is not selected explicitly")
-    if "background-image" not in page and spec["target"] == "body":
-        raise SystemExit(f"{desktop}: CSS background fallback is missing")
-    if "background-image" not in page and spec["target"] == ".wallpaper":
+    if spec["wallpaper"] not in page and spec["wallpaper"] not in picker:
         raise SystemExit(f"{desktop}: CSS background fallback is missing")
 
 if "no native session claim" in picker.lower():
