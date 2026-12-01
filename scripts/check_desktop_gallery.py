@@ -184,8 +184,14 @@ webui_usage = (
 )
 for rel_usage in webui_usage:
     usage_text = (ROOT / rel_usage).read_text(encoding="utf-8")
-    if "/assets/webui-desktop-wallpapers/" not in usage_text:
-        raise SystemExit(f"Web UI wallpapers are not used in {rel_usage}")
+    if rel_usage == "apps/chimera-ii-os/web/desktop_experiences.css":
+        if "var(--wallpaper)" not in usage_text:
+            raise SystemExit("desktop experience CSS is missing its runtime wallpaper variable")
+    elif rel_usage == "apps/chimera-ii-os/web/desktop_experiences.js":
+        if "BACKGROUND_DATA.forDesktop" not in usage_text:
+            raise SystemExit("desktop experience runtime is not selecting edition-specific wallpaper records")
+    elif "/assets/desktop-reference-previews/WEB_UI_BACKGROUNDS.js" not in usage_text and "/assets/webui-desktop-wallpapers/" not in usage_text:
+        raise SystemExit(f"Web UI wallpaper runtime/provenance is not wired into {rel_usage}")
 webui_map_path = ROOT / "assets/desktop-reference-previews/WEB_UI_BACKGROUNDS.js"
 if not webui_map_path.is_file():
     raise SystemExit("Web UI background mapping is missing")
