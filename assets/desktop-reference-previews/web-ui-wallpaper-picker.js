@@ -29,7 +29,7 @@ function notify(message){status.textContent=message;status.classList.add('show')
 function apply(record,announce){
   target.style.backgroundImage='url("'+record.asset+'"),url("'+(wallpaperFallbacks[desktop]||wallpaperFallbacks.aurora)+'"),linear-gradient(135deg,#12304b,#246b91 52%,#13243e)';
   options.querySelectorAll('[data-wallpaper]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.wallpaper===record.id)));
-  if(announce)notify('Concept background: '+record.label+' · no native session claim');
+  if(announce)notify('Concept background applied: '+record.label);
 }
 button.setAttribute('aria-expanded','false');
 button.addEventListener('click',()=>{
