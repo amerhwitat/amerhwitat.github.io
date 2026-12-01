@@ -24,7 +24,7 @@ code{overflow-wrap:anywhere;color:#d9f3ff}.tag{display:inline-block;border:1px s
 <section class="panel decision">
 <strong>PRODUCTION RELEASE BLOCKED</strong>
 <p>The full native OS is not yet production-accepted. No production-certified ISO is published. The native filesystem/process lifecycle, durable installer, recovery postconditions, installed-root boot, and native Koronos graphical session remain incomplete or unverified.</p>
-<p>Authoritative source work: <a href="https://github.com/amerhwitat/ChimeraIIOS/pull/349">ChimeraIIOS PR #349</a> (open, draft, unmerged), current head <code>1387d43f14e4ff105e1097629d29673b2a73a480</code>.</p>
+<p>Authoritative source work: <a href="https://github.com/amerhwitat/ChimeraIIOS/pull/349">ChimeraIIOS PR #349</a> (open, draft, unmerged), current head <code>435eba71d8e2f11d1038d0b793de67d2472b4c8e</code>.</p>
 </section>
 
 <h2>Boot choices and current behavior</h2>
@@ -49,7 +49,7 @@ code{overflow-wrap:anywhere;color:#d9f3ff}.tag{display:inline-block;border:1px s
 <div class="panel pending">
 <strong>Latest full-ISO run on the preceding head failed at interactive Live input.</strong>
 <p>Run <a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/46605547090">46605547090</a> successfully composed the ISO, validated target payloads/artwork and passed the initial QEMU Koronos boot smoke. It reached ring-3 Live PID 1 and emitted <code>[PTY] PTY_FD_SELFTEST PASS</code>, then timed out waiting for the Live <code>help</code> response after the harness sent input over COM1. Recovery/Installer keyboard steps were skipped. The uploaded artifact was only 276 bytes of metadata/checksum material, not a usable ISO.</p>
-<p>The harness now uses QEMU's emulated PS/2 keyboard for Live commands. The new full-ISO run is <a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/46608306856">46608306856</a>; it was pending at this snapshot. Do not treat the preceding run as a Live terminal pass.</p>
+<p>The harness now uses QEMU's emulated PS/2 keyboard for Live commands. The new full-ISO run is <a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/46608503148">46608503148</a>; it was pending at this snapshot. Do not treat the preceding run as a Live terminal pass.</p>
 </div>
 <div class="scroll"><table><thead><tr><th>Gate</th><th>Latest known result</th><th>Scope boundary</th></tr></thead><tbody>
 <tr><td>Kernel build and ELF/process unit tests</td><td>Passed on preceding head <code>54d87176...</code>.</td><td>Build and unit tests; not proof of a complete OS.</td></tr>
