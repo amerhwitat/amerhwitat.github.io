@@ -16,6 +16,7 @@ let status=document.querySelector('[data-wallpaper-toast]');
 if(!status){status=document.createElement('div');status.className='webui-wallpaper-toast';status.setAttribute('role','status');status.setAttribute('aria-live','polite');document.body.appendChild(status)}
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sectionLabels={chimera:'Chimera primary',octavian:'Octavian primary',shared:'Shared across editions'};
+const wallpaperFallbacks={aurora:'/assets/wallpapers/aurora-glass-gallery.svg',marine:'/assets/wallpapers/marine-blue-gallery.svg',freewin11:'/assets/wallpapers/freewin11-blue-glass.svg',freexp:'/assets/wallpapers/freexp-classic-gallery.svg','octavian-aurora':'/assets/wallpapers/octavian-aurora-gallery.svg','octavian-marine':'/assets/wallpapers/octavian-marine-gallery.svg',linuxkoronos:'/assets/wallpapers/aurora-glass-gallery.svg'};
 const sections=[...new Set(records.map(record=>record.primary_edition))];
 options.innerHTML=sections.map(primary=>{
   const list=records.filter(record=>record.primary_edition===primary);
@@ -24,7 +25,7 @@ options.innerHTML=sections.map(primary=>{
 options.querySelectorAll('img').forEach(img=>{img.addEventListener('error',()=>{img.style.display='none';img.parentElement.style.background='linear-gradient(135deg,#12304b,#246b91 52%,#13243e)';},{once:true});});
 function notify(message){status.textContent=message;status.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>status.classList.remove('show'),2200)}
 function apply(record,announce){
-  target.style.backgroundImage='url("'+record.asset+'"),linear-gradient(135deg,#12304b,#246b91 52%,#13243e)';
+  target.style.backgroundImage='url("'+record.asset+'"),url("'+(wallpaperFallbacks[desktop]||wallpaperFallbacks.aurora)+'"),linear-gradient(135deg,#12304b,#246b91 52%,#13243e)';
   options.querySelectorAll('[data-wallpaper]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.wallpaper===record.id)));
   if(announce)notify('Concept background: '+record.label+' · no native session claim');
 }
