@@ -30,6 +30,10 @@ for edition, (page, asset_url) in checks.items():
         f"{edition}: stale HEAD preflight can disable working local navigation"
     )
 
+freewin = (ROOT / "desktops/freewin11.html").read_text(encoding="utf-8")
+assert "Provider not connected" not in freewin and "demo session" not in freewin, "FreeWin11 still shows stale disconnected-provider messaging"
+assert "Local browser workspace" in freewin, "FreeWin11 preview status copy missing"
+
 picker = (ROOT / "assets/desktop-reference-previews/web-ui-wallpaper-picker.js").read_text(encoding="utf-8")
 assert "probe.onload" in picker and "probe.onerror" in picker, "Wallpaper load/fallback handling missing"
 
