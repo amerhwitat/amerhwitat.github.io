@@ -11,7 +11,7 @@
 :root{color-scheme:light;--blue:#1676c8;--deep:#104d91;--line:#8bbbe2;--glass:#eaf6ffdc;--ink:#17334e;--muted:#526d86}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font:14px/1.45 "Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink)}
 body{background:linear-gradient(180deg,#68c8f3 0%,#b9e9fb 47%,#e4f8ff 58%,#6ebc55 59%,#398b3d 100%)}
-.wallpaper{position:fixed;inset:0;overflow:hidden;background:#6ac8f2 url('/assets/webui-desktop-wallpapers/previews/webui-02.jpg') center/cover no-repeat}
+.wallpaper{position:fixed;inset:0;overflow:hidden;background:#6ac8f2 url('/assets/wallpapers/freexp-classic-gallery.svg') center/cover no-repeat}
 .wallpaper:before,.wallpaper:after{content:"";position:absolute;left:-10%;width:120%;height:48%;bottom:7%;border-radius:50% 50% 0 0;filter:drop-shadow(0 -12px 22px #ffffff28)}
 .wallpaper:before{background:linear-gradient(170deg,#8bdc62,#398c42 70%);transform:rotate(-5deg);bottom:-4%}
 .wallpaper:after{background:linear-gradient(170deg,#b0e878,#579d43 75%);transform:rotate(7deg);bottom:-18%;left:25%}
@@ -47,8 +47,8 @@ body{background:linear-gradient(180deg,#68c8f3 0%,#b9e9fb 47%,#e4f8ff 58%,#6ebc5
   <button class="desk-icon" data-open="terminal"><svg viewBox="0 0 64 64"><use href="../assets/icons/chimera-octavian/catalog.svg#app-terminal"/></svg>Terminal</button>
   <button class="desk-icon" data-open="settings"><svg viewBox="0 0 64 64"><use href="../assets/icons/chimera-octavian/catalog.svg#app-settings"/></svg>Control Center</button>
   <button class="desk-icon" data-open="help"><svg viewBox="0 0 64 64"><use href="../assets/icons/chimera-octavian/catalog.svg#app-docs"/></svg>Help & Support</button>
-  <button class="desk-icon" data-open="files"><img loading="lazy" src="/assets/desktop-icons/beveled/sheet-b/b-r1c04-files.png" alt="Beveled concept icon: Files">Files</button>
-  <button class="desk-icon" data-open="browser"><img loading="lazy" src="/assets/desktop-icons/beveled/sheet-b/b-r1c05-web-browser.png" alt="Beveled concept icon: Web Browser">Browser</button>
+  <button class="desk-icon" data-open="files"><img loading="lazy" src="/assets/desktop-icons/chimera/files.svg" alt="Beveled concept icon: Files">Files</button>
+  <button class="desk-icon" data-open="browser"><img loading="lazy" src="/assets/desktop-icons/chimera/browser.svg" alt="Beveled concept icon: Web Browser">Browser</button>
 </div>
 <div class="start-menu" id="startMenu">
   <div class="menu-head"><b>FreeXP</b><small>Classic desktop · Personal workspace</small></div>
@@ -58,8 +58,8 @@ body{background:linear-gradient(180deg,#68c8f3 0%,#b9e9fb 47%,#e4f8ff 58%,#6ebc5
     <button class="menu-app" data-open="terminal"><svg viewBox="0 0 64 64"><use href="../assets/icons/chimera-octavian/catalog.svg#app-terminal"/></svg>Terminal</button>
     <button class="menu-app" data-open="settings"><svg viewBox="0 0 64 64"><use href="../assets/icons/chimera-octavian/catalog.svg#app-settings"/></svg>Control Center</button>
     <button class="menu-app" data-open="help"><svg viewBox="0 0 64 64"><use href="../assets/icons/chimera-octavian/catalog.svg#app-docs"/></svg>Documentation</button>
-    <button class="menu-app" data-open="files"><img loading="lazy" src="/assets/desktop-icons/beveled/sheet-b/b-r1c04-files.png" alt="Beveled concept icon: Files">Files</button>
-    <button class="menu-app" data-open="browser"><img loading="lazy" src="/assets/desktop-icons/beveled/sheet-b/b-r1c05-web-browser.png" alt="Beveled concept icon: Web Browser">Browser</button>
+    <button class="menu-app" data-open="files"><img loading="lazy" src="/assets/desktop-icons/chimera/files.svg" alt="Beveled concept icon: Files">Files</button>
+    <button class="menu-app" data-open="browser"><img loading="lazy" src="/assets/desktop-icons/chimera/browser.svg" alt="Beveled concept icon: Web Browser">Browser</button>
   </div><aside class="menu-side"><button data-open="files">Documents</button><button data-open="settings">Settings</button><button data-open="help">Help</button><button id="closeMenu">Close menu</button></aside></div>
 </div>
 <nav class="taskbar" aria-label="FreeXP taskbar">
@@ -67,8 +67,8 @@ body{background:linear-gradient(180deg,#68c8f3 0%,#b9e9fb 47%,#e4f8ff 58%,#6ebc5
   <button class="task-app" data-open="files" aria-label="File manager"><svg viewBox="0 0 64 64"><use href="../assets/icons/chimera-octavian/catalog.svg#app-aurora-files"/></svg></button>
   <button class="task-app" data-open="browser" aria-label="Browser"><svg viewBox="0 0 64 64"><use href="../assets/icons/chimera-octavian/catalog.svg#app-chromium"/></svg></button>
   <button class="task-app" data-open="terminal" aria-label="Terminal"><svg viewBox="0 0 64 64"><use href="../assets/icons/chimera-octavian/catalog.svg#app-terminal"/></svg></button>
-  <button class="task-app" data-open="files" aria-label="Beveled Files icon"><img loading="lazy" src="/assets/desktop-icons/beveled/sheet-b/b-r1c04-files.png" alt="Beveled concept icon: Files"></button>
-  <button class="task-app" data-open="browser" aria-label="Beveled Web Browser icon"><img loading="lazy" src="/assets/desktop-icons/beveled/sheet-b/b-r1c05-web-browser.png" alt="Beveled concept icon: Web Browser"></button>
+  <button class="task-app" data-open="files" aria-label="Beveled Files icon"><img loading="lazy" src="/assets/desktop-icons/chimera/files.svg" alt="Beveled concept icon: Files"></button>
+  <button class="task-app" data-open="browser" aria-label="Beveled Web Browser icon"><img loading="lazy" src="/assets/desktop-icons/chimera/browser.svg" alt="Beveled concept icon: Web Browser"></button>
   <span class="task-spacer"></span><div class="tray"><span>● Connected</span><time id="clock">--:--</time></div>
 </nav>
 <section class="window" id="window-files" aria-label="File Manager">
