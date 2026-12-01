@@ -1,0 +1,25 @@
+/* Shared 3D-inspired interaction treatment for desktop browser previews.
+   The effect is deliberately subtle, keyboard-visible and reduced-motion aware. */
+:where(button,a.shortcut,.shortcut,.taskbtn,.taskapp,.start,.app,.tile,.dock a,.dock button,.deskicon,.taskbar button,.launcher button,[role="button"]){
+  transform-style:preserve-3d;
+  transition:transform .16s cubic-bezier(.2,.75,.25,1),box-shadow .16s ease,filter .16s ease;
+}
+:where(button,a.shortcut,.shortcut,.taskbtn,.taskapp,.start,.app,.tile,.dock a,.dock button,.deskicon,.taskbar button,.launcher button,[role="button"]){
+  box-shadow:0 2px 0 #07182b24,0 5px 12px #07182b20,inset 0 1px 0 #ffffff66;
+}
+:where(button,a.shortcut,.shortcut,.taskbtn,.taskapp,.start,.app,.tile,.dock a,.dock button,.deskicon,.taskbar button,.launcher button,[role="button"]):hover{
+  transform:perspective(900px) translateY(-2px) translateZ(5px) rotateX(2deg);
+  filter:brightness(1.045);
+  box-shadow:0 4px 0 #07182b22,0 11px 22px #07182b2b,inset 0 1px 0 #ffffff88;
+}
+:where(button,a.shortcut,.shortcut,.taskbtn,.taskapp,.start,.app,.tile,.dock a,.dock button,.deskicon,.taskbar button,.launcher button,[role="button"]):active{
+  transform:perspective(900px) translateY(1px) translateZ(-1px) rotateX(-1deg);
+  box-shadow:0 1px 0 #07182b30,0 2px 5px #07182b20,inset 0 2px 5px #07182b20;
+}
+:where(button,a.shortcut,.shortcut,.taskbtn,.taskapp,.start,.app,.tile,.dock a,.dock button,.deskicon,.taskbar button,.launcher button,[role="button"]):focus-visible{
+  outline:2px solid currentColor;outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  :where(button,a.shortcut,.shortcut,.taskbtn,.taskapp,.start,.app,.tile,.dock a,.dock button,.deskicon,.taskbar button,.launcher button,[role="button"]){transition:none}
+  :where(button,a.shortcut,.shortcut,.taskbtn,.taskapp,.start,.app,.tile,.dock a,.dock button,.deskicon,.taskbar button,.launcher button,[role="button"]):hover{transform:none}
+}
