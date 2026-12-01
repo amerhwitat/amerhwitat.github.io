@@ -18,7 +18,7 @@ homepage = (ROOT / "index.html").read_text(encoding="utf-8")
 homepage_section = re.search(r'<section class="desktop-showcase".*?</section>', homepage, re.S)
 if not homepage_section:
     raise SystemExit("homepage desktop showcase section is missing")
-homepage_grid = re.search(r'<div class="showcase-grid">(.*?)</div>\s*<p class="showcase-note">', homepage_section.group(1), re.S)
+homepage_grid = re.search(r'<div class="showcase-grid">(.*?)</div>\s*<p class="showcase-note">', homepage_section.group(0), re.S)
 if not homepage_grid:
     raise SystemExit("homepage desktop showcase grid is not closed after its note")
 homepage_cards = re.findall(r'<article class="showcase-card(?:\s+[^"]*)?"', homepage_grid.group(1))
