@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<defs>
+ <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#071b3a"/><stop offset=".48" stop-color="#1764a8"/><stop offset="1" stop-color="#b9d8f1"/></linearGradient>
+ <linearGradient id="ribbon" x2=".9" y2="1"><stop stop-color="#f7fcff" stop-opacity=".94"/><stop offset=".28" stop-color="#9bd9ff" stop-opacity=".92"/><stop offset=".62" stop-color="#397fc5" stop-opacity=".9"/><stop offset="1" stop-color="#d8f0ff" stop-opacity=".82"/></linearGradient>
+ <linearGradient id="ribbon2" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".82"/><stop offset=".5" stop-color="#76b8ed" stop-opacity=".68"/><stop offset="1" stop-color="#154b88" stop-opacity=".88"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="42"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect width="3840" height="2160" fill="url(#sky)"/>
+<circle cx="2900" cy="450" r="620" fill="url(#glow)" opacity=".65"/>
+<path d="M-250 1700 C500 1050 1150 880 1810 1130 C2400 1350 2730 1900 4140 1160 L4140 2390 L-250 2390Z" fill="#061b3b" opacity=".38" filter="url(#blur)"/>
+<path d="M-200 1280 C500 600 1080 560 1650 850 C2180 1120 2420 1570 3150 1370 C3510 1270 3750 1020 4080 770 L4080 1450 C3520 1840 3000 1980 2380 1680 C1660 1330 1120 930 430 1510 C150 1740 -40 1880 -200 1980Z" fill="url(#ribbon2)" opacity=".9"/>
+<path d="M-220 930 C500 320 1130 250 1750 610 C2370 970 2490 1370 3190 1150 C3520 1050 3790 820 4100 560 L4100 900 C3700 1240 3410 1470 2940 1510 C2180 1580 1960 1110 1430 850 C900 590 440 770 -220 1450Z" fill="url(#ribbon)" opacity=".94"/>
+<path d="M-200 1550 C460 950 960 920 1510 1160 C2090 1410 2470 1810 3140 1640 C3530 1540 3830 1300 4100 1100" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="22"/>
+<path d="M-180 1070 C480 470 1070 440 1640 760 C2200 1080 2460 1480 3110 1300 C3540 1180 3790 940 4080 700" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="12"/>
+<path d="M-200 1900 C530 1280 1080 1260 1620 1480 C2180 1710 2540 2030 3210 1830 C3590 1720 3840 1540 4080 1370" fill="none" stroke="#dff4ff" stroke-opacity=".3" stroke-width="8"/>
+<ellipse cx="1890" cy="1740" rx="1900" ry="300" fill="#d8efff" opacity=".12" filter="url(#blur)"/>
+</svg>
