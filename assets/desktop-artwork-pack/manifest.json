@@ -1,0 +1,123 @@
+{
+  "schema": "chimera-desktop-artwork-pack/v1",
+  "generated": "2026-12-01",
+  "purpose": "Website desktop-gallery wallpapers and crisp vector icon assets",
+  "artwork": [
+    {
+      "id": "freewin11-blue-glass",
+      "path": "/assets/wallpapers/freewin11-blue-glass.svg",
+      "viewBox": "0 0 3840 2160",
+      "desktop": "FreeWin11",
+      "role": "default-wallpaper",
+      "design_reference": "Azure Glass Horizon and Free Win11 Sunrise Meets Innovation library images"
+    },
+    {
+      "id": "aurora-glass-gallery",
+      "path": "/assets/wallpapers/aurora-glass-gallery.svg",
+      "viewBox": "0 0 1920 1080",
+      "desktop": "Aurora Glass",
+      "role": "gallery-wallpaper",
+      "design_reference": "ChimeraIIOS-OctavianOS desktop-terminal reference image"
+    },
+    {
+      "id": "marine-blue-gallery",
+      "path": "/assets/wallpapers/marine-blue-gallery.svg",
+      "viewBox": "0 0 1920 1080",
+      "desktop": "Marine Blue",
+      "role": "gallery-wallpaper",
+      "design_reference": "Chimera II Meets Octavian OS library image"
+    },
+    {
+      "id": "freexp-classic-gallery",
+      "path": "/assets/wallpapers/freexp-classic-gallery.svg",
+      "viewBox": "0 0 1920 1080",
+      "desktop": "FreeXP Classic",
+      "role": "gallery-wallpaper",
+      "design_reference": "Classic desktop styling; original vector illustration"
+    },
+    {
+      "id": "octavian-aurora-gallery",
+      "path": "/assets/wallpapers/octavian-aurora-gallery.svg",
+      "viewBox": "0 0 1920 1080",
+      "desktop": "Octavian Aurora",
+      "role": "gallery-wallpaper",
+      "design_reference": "Chimera II Meets Octavian OS library image"
+    },
+    {
+      "id": "octavian-marine-gallery",
+      "path": "/assets/wallpapers/octavian-marine-gallery.svg",
+      "viewBox": "0 0 1920 1080",
+      "desktop": "Octavian Marine",
+      "role": "gallery-wallpaper",
+      "design_reference": "ChimeraIIOS-OctavianOS desktop-terminal reference image"
+    }
+  ],
+  "icons": [
+    {
+      "id": "desktop",
+      "path": "/assets/desktop-icons/chimera/desktop.svg",
+      "viewBox": "0 0 512 512",
+      "intrinsic_size": "512x512",
+      "format": "SVG"
+    },
+    {
+      "id": "files",
+      "path": "/assets/desktop-icons/chimera/files.svg",
+      "viewBox": "0 0 512 512",
+      "intrinsic_size": "512x512",
+      "format": "SVG"
+    },
+    {
+      "id": "terminal",
+      "path": "/assets/desktop-icons/chimera/terminal.svg",
+      "viewBox": "0 0 512 512",
+      "intrinsic_size": "512x512",
+      "format": "SVG"
+    },
+    {
+      "id": "browser",
+      "path": "/assets/desktop-icons/chimera/browser.svg",
+      "viewBox": "0 0 512 512",
+      "intrinsic_size": "512x512",
+      "format": "SVG"
+    },
+    {
+      "id": "settings",
+      "path": "/assets/desktop-icons/chimera/settings.svg",
+      "viewBox": "0 0 512 512",
+      "intrinsic_size": "512x512",
+      "format": "SVG"
+    },
+    {
+      "id": "media",
+      "path": "/assets/desktop-icons/chimera/media.svg",
+      "viewBox": "0 0 512 512",
+      "intrinsic_size": "512x512",
+      "format": "SVG"
+    },
+    {
+      "id": "network",
+      "path": "/assets/desktop-icons/chimera/network.svg",
+      "viewBox": "0 0 512 512",
+      "intrinsic_size": "512x512",
+      "format": "SVG"
+    },
+    {
+      "id": "package",
+      "path": "/assets/desktop-icons/chimera/package.svg",
+      "viewBox": "0 0 512 512",
+      "intrinsic_size": "512x512",
+      "format": "SVG"
+    }
+  ],
+  "provenance": {
+    "source_images_in_library": [
+      "Azure Glass Horizon.png",
+      "Free Win11: Sunrise Meets Innovation.png",
+      "Chimera II Meets Octavian OS.png",
+      "ChimeraIIOS-OctavianOS-desktop-terminal-reference.png"
+    ],
+    "transformation": "New original vector artwork and iconography drawn using these library images as visual references; source images are not embedded or altered.",
+    "runtime_boundary": "Website previews and artwork only. These assets do not establish a native Koronos compositor, input stack, or accepted OS desktop session."
+  }
+}
