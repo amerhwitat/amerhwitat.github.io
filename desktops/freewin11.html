@@ -41,6 +41,13 @@ body{isolation:isolate;background:linear-gradient(135deg,#9dc7ee 0%,#dce9f8 43%,
 @media(max-width:760px){.widgets{right:12px;top:68px;width:190px}.widget{padding:10px}.widget p{font-size:10px}.taskbar{gap:3px;padding:6px}.taskbtn{width:36px;height:38px}.tasksearch{width:115px}.tray{display:none}.desktop{padding:12px;grid-template-columns:repeat(3,76px);gap:5px}.shortcut{width:76px}.window{left:10px!important;top:12%!important}.topline{max-width:calc(100vw - 20px);overflow:hidden}}
 @media(max-width:430px){.widgets{display:none}.tasksearch{width:100px}.taskbar{left:8px;right:8px;transform:none;justify-content:center}.taskbtn{width:32px}.topline{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* SVGA-first menu surfaces: retain the edition wallpaper behind every launcher/window. */
+:root{--svga-reference-width:800px;--svga-reference-height:600px;--menu-wallpaper:url('/assets/wallpapers/freewin11-blue-glass.svg')}
+.panel,.window{background-color:#edf4fce8;background-image:linear-gradient(135deg,#f8fbffe8,#e5eff9d9),var(--menu-wallpaper);background-position:center;background-size:cover;background-repeat:no-repeat}
+.panel-head,.titlebar{background-color:#eaf2fbe0;background-image:linear-gradient(90deg,#f8fbf5e8,#e4eef8d9),var(--menu-wallpaper);background-position:center;background-size:cover}
+.window-body{background:linear-gradient(135deg,#f8fbf5d9,#eaf2fbd9)}
+.webui-wallpaper-options{background-image:linear-gradient(135deg,#07152be8,#123456d9),var(--menu-wallpaper);background-position:center;background-size:cover}
+@media(max-width:800px),(max-height:600px){.panel{max-height:calc(100vh - 100px);overflow:auto}.window{max-height:calc(100vh - 110px)}}
 </style>
 </head>
 <body>
