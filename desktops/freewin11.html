@@ -41,6 +41,13 @@ body{isolation:isolate;background:linear-gradient(135deg,#9dc7ee 0%,#dce9f8 43%,
 @media(max-width:760px){.widgets{right:12px;top:68px;width:190px}.widget{padding:10px}.widget p{font-size:10px}.taskbar{gap:3px;padding:6px}.taskbtn{width:36px;height:38px}.tasksearch{width:115px}.tray{display:none}.desktop{padding:12px;grid-template-columns:repeat(3,76px);gap:5px}.shortcut{width:76px}.window{left:10px!important;top:12%!important}.topline{max-width:calc(100vw - 20px);overflow:hidden}}
 @media(max-width:430px){.widgets{display:none}.tasksearch{width:100px}.taskbar{left:8px;right:8px;transform:none;justify-content:center}.taskbtn{width:32px}.topline{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* SVGA-first menu surfaces: retain the edition wallpaper behind every launcher/window. */
+:root{--svga-reference-width:800px;--svga-reference-height:600px;--menu-wallpaper:url('/assets/wallpapers/freewin11-blue-glass.svg')}
+.panel,.window{background-color:#edf4fce8;background-image:linear-gradient(135deg,#f8fbffe8,#e5eff9d9),var(--menu-wallpaper);background-position:center;background-size:cover;background-repeat:no-repeat}
+.panel-head,.titlebar{background-color:#eaf2fbe0;background-image:linear-gradient(90deg,#f8fbf5e8,#e4eef8d9),var(--menu-wallpaper);background-position:center;background-size:cover}
+.window-body{background:linear-gradient(135deg,#f8fbf5d9,#eaf2fbd9)}
+.webui-wallpaper-options{background-image:linear-gradient(135deg,#07152be8,#123456d9),var(--menu-wallpaper);background-position:center;background-size:cover}
+@media(max-width:800px),(max-height:600px){.panel{max-height:calc(100vh - 100px);overflow:auto}.window{max-height:calc(100vh - 110px)}}
 </style>
 </head>
 <body>
@@ -52,12 +59,12 @@ body{isolation:isolate;background:linear-gradient(135deg,#9dc7ee 0%,#dce9f8 43%,
  <div class="webui-wallpaper-toast" data-wallpaper-toast role="status" aria-live="polite"></div>
 <div class="topline"><b>FREEWIN11</b><span>·</span><span>Browser desktop preview</span><span>·</span><span>Windows 11/12-inspired clean-room desktop</span><a href="/desktops/">Desktop gallery ↗</a></div>
 <main class="desktop" aria-label="FreeWin11 desktop">
- <button class="shortcut" data-window="files"><span class="glyph"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="../assets/icons/chimera-octavian/catalog.svg#app-aurora-files"/></svg></span><small>This PC</small></button>
- <button class="shortcut" data-window="terminal"><span class="glyph"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="../assets/icons/chimera-octavian/catalog.svg#app-terminal"/></svg></span><small>Terminal</small></button>
- <button class="shortcut" data-window="browser"><span class="glyph"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="../assets/icons/chimera-octavian/catalog.svg#app-chromium"/></svg></span><small>Browser</small></button>
- <button class="shortcut" data-panel="control"><span class="glyph"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="../assets/icons/chimera-octavian/catalog.svg#app-settings"/></svg></span><small>Settings</small></button>
- <button class="shortcut" data-window="files"><span class="glyph"><img loading="lazy" src="/assets/desktop-icons/chimera/files.svg" alt="Beveled concept icon: Files"></span><small>Files</small></button>
- <button class="shortcut" data-window="browser"><span class="glyph"><img loading="lazy" src="/assets/desktop-icons/chimera/browser.svg" alt="Beveled concept icon: Web Browser"></span><small>Browser</small></button>
+ <button class="shortcut" data-window="files"><span class="glyph"><img loading="lazy" src="/assets/desktop-icons/beveled/sheet-a/a-r1c04-file-manager.png" alt="Beveled File Explorer icon"></span><small>This PC</small></button>
+ <button class="shortcut" data-window="terminal"><span class="glyph"><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-terminal"/></svg></span><small>Terminal</small></button>
+ <button class="shortcut" data-window="browser"><span class="glyph"><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-chromium"/></svg></span><small>Browser</small></button>
+ <button class="shortcut" data-panel="control"><span class="glyph"><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-settings"/></svg></span><small>Settings</small></button>
+ <button class="shortcut" data-window="files"><span class="glyph"><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-aurora-files"/></svg></span><small>Files</small></button>
+ <button class="shortcut" data-window="browser"><span class="glyph"><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-chromium"/></svg></span><small>Browser</small></button>
 </main>
 <aside class="widgets" aria-label="Desktop widgets">
  <section class="widget"><h3>Focus</h3><div class="big">Good afternoon</div><p>Workspace ready · Your apps and files in one place</p></section>
@@ -67,25 +74,25 @@ body{isolation:isolate;background:linear-gradient(135deg,#9dc7ee 0%,#dce9f8 43%,
 <nav class="taskbar" aria-label="Taskbar">
  <button class="taskbtn start" id="startButton" aria-label="Open Start menu">⊞</button>
  <input class="tasksearch" id="taskSearch" type="search" placeholder="Search" aria-label="Search apps">
- <button class="taskbtn" data-window="files" aria-label="File Explorer"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="../assets/icons/chimera-octavian/catalog.svg#app-aurora-files"/></svg></button>
- <button class="taskbtn" data-window="terminal" aria-label="Terminal"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="../assets/icons/chimera-octavian/catalog.svg#app-terminal"/></svg></button>
- <button class="taskbtn" data-window="browser" aria-label="Browser"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="../assets/icons/chimera-octavian/catalog.svg#app-chromium"/></svg></button>
+ <button class="taskbtn" data-window="files" aria-label="File Explorer"><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-aurora-files"/></svg></button>
+ <button class="taskbtn" data-window="terminal" aria-label="Terminal"><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-terminal"/></svg></button>
+ <button class="taskbtn" data-window="browser" aria-label="Browser"><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-chromium"/></svg></button>
  <span class="tray"><span>◉</span><span>◌</span><span id="clock">--:--</span></span>
- <button class="taskbtn" id="controlButton" aria-label="Quick settings"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="../assets/icons/chimera-octavian/catalog.svg#app-settings"/></svg></button>
- <button class="taskbtn" data-window="files" aria-label="Beveled Files icon"><img loading="lazy" src="/assets/desktop-icons/chimera/files.svg" alt="Beveled concept icon: Files"></button>
- <button class="taskbtn" data-window="browser" aria-label="Beveled Web Browser icon"><img loading="lazy" src="/assets/desktop-icons/chimera/browser.svg" alt="Beveled concept icon: Web Browser"></button>
+ <button class="taskbtn" id="controlButton" aria-label="Quick settings"><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-settings"/></svg></button>
+ <button class="taskbtn" data-window="files" aria-label="Beveled Files icon"><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-aurora-files"/></svg></button>
+ <button class="taskbtn" data-window="browser" aria-label="Beveled Web Browser icon"><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-chromium"/></svg></button>
 </nav>
 <section class="panel start-panel" id="startPanel" aria-label="Start menu">
  <div class="panel-head"><strong>Start</strong><button data-close="startPanel" aria-label="Close">×</button></div>
  <input class="start-search" id="startSearch" type="search" placeholder="Search apps, files and settings">
  <div class="start-title">Pinned</div>
  <div class="pinned">
-  <button class="app" data-window="files"><span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="../assets/icons/chimera-octavian/catalog.svg#app-aurora-files"/></svg></span><small>File Explorer</small></button>
-  <button class="app" data-window="terminal"><span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="../assets/icons/chimera-octavian/catalog.svg#app-terminal"/></svg></span><small>Terminal</small></button>
-  <button class="app" data-window="browser"><span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="../assets/icons/chimera-octavian/catalog.svg#app-chromium"/></svg></span><small>Browser</small></button>
-  <button class="app" data-panel="control"><span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="../assets/icons/chimera-octavian/catalog.svg#app-settings"/></svg></span><small>Settings</small></button>
-  <button class="app" data-window="files"><span><img loading="lazy" src="/assets/desktop-icons/chimera/files.svg" alt="Beveled concept icon: Files"></span><small>Files</small></button>
-  <button class="app" data-window="browser"><span><img loading="lazy" src="/assets/desktop-icons/chimera/browser.svg" alt="Beveled concept icon: Web Browser"></span><small>Browser</small></button>
+  <button class="app" data-window="files"><span><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-aurora-files"/></svg></span><small>File Explorer</small></button>
+  <button class="app" data-window="terminal"><span><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-terminal"/></svg></span><small>Terminal</small></button>
+  <button class="app" data-window="browser"><span><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-chromium"/></svg></span><small>Browser</small></button>
+  <button class="app" data-panel="control"><span><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-settings"/></svg></span><small>Settings</small></button>
+  <button class="app" data-window="files"><span><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-aurora-files"/></svg></span><small>Files</small></button>
+  <button class="app" data-window="browser"><span><svg class="desktop-app-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons/chimera-octavian/catalog.svg#app-chromium"/></svg></span><small>Browser</small></button>
  </div>
  <div class="recommended"><div class="start-title">Recommended</div><p>Demo recent files and installed applications are shown in this browser preview.</p></div>
 </section>
