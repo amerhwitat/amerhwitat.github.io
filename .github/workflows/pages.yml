@@ -107,6 +107,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate desktop edition wallpapers and homepage hero
+        run: python3 scripts/check_desktop_wallpapers.py
       - name: Build OctavianOS React web companion
         run: |
           set -euo pipefail
