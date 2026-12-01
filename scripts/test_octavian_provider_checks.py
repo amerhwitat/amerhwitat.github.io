@@ -23,13 +23,21 @@ class ProviderAvailabilityContract(unittest.TestCase):
         self.assertIn('native provider not connected', SOURCE)
         self.assertIn('Native Koronos launch is not connected', SOURCE)
 
-    def test_aurora_and_marine_check_actual_web_routes(self):
-        for page in (AURORA, MARINE):
+    def test_aurora_and_marine_use_local_preview_routes_and_edition_wallpapers(self):
+        expected = (
+            (AURORA, "octavian-aurora", "/apps/octavianos/aurora/assets/octavian-octopus-aurora.svg"),
+            (MARINE, "octavian-marine", "/apps/octavianos/marine/assets/marine-desktop.svg"),
+        )
+        for page, desktop_id, wallpaper in expected:
+            self.assertIn(f'data-webui-desktop="{desktop_id}"', page)
             self.assertIn('id="provider-status"', page)
-            self.assertIn("method:'HEAD'", page)
-            self.assertIn("event.preventDefault()", page)
-            self.assertIn("native Koronos disconnected", page)
-            self.assertIn("aria-disabled", page)
+            self.assertIn("Browser preview · local wallpaper", page)
+            self.assertIn(wallpaper, page)
+            self.assertIn("/assets/desktop-reference-previews/web-ui-wallpaper-picker.js", page)
+            # Local previews must render without a network HEAD probe or a
+            # provider-availability gate that can hide an otherwise valid page.
+            self.assertNotIn("method:'HEAD'", page)
+            self.assertNotIn("native Koronos disconnected", page)
 
     def test_pending_state_is_visually_distinct(self):
         self.assertIn('.app-card-pending', STYLE)
