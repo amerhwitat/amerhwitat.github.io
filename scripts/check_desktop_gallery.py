@@ -14,6 +14,28 @@ html = PAGE.read_text(encoding="utf-8")
 hub = (ROOT / "apps/os-desktop-hub/index.html").read_text(encoding="utf-8")
 ecosystem = (ROOT / "desktop-ecosystem.html").read_text(encoding="utf-8")
 showcase = (ROOT / "apps/desktop-showcase/index.html").read_text(encoding="utf-8")
+homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+homepage_section = re.search(r'<section class="desktop-showcase".*?</section>', homepage, re.S)
+if not homepage_section:
+    raise SystemExit("homepage desktop showcase section is missing")
+homepage_grid = re.search(r'<div class="showcase-grid">(.*?)</div>\\s*<p class="showcase-note">', homepage_section.group(1), re.S)
+if not homepage_grid:
+    raise SystemExit("homepage desktop showcase grid is not closed after its note")
+homepage_cards = re.findall(r'<article class="showcase-card(?:\\s+[^"]*)?"', homepage_grid.group(1))
+if len(homepage_cards) != 6:
+    raise SystemExit(f"homepage must place all six desktop cards inside one responsive grid; found {len(homepage_cards)}")
+for asset in (
+    "/assets/wallpapers/aurora-glass-3840x2160.svg",
+    "/assets/wallpapers/marine-blue-3840x2160.svg",
+    "/assets/wallpapers/freexp-hills-3840x2160.svg",
+    "/assets/wallpapers/freewin11-fluent-3840x2160.svg",
+    "/apps/octavianos/aurora/assets/octavian-octopus-aurora.svg",
+    "/apps/octavianos/marine/assets/marine-desktop.svg",
+):
+    if not (ROOT / asset.lstrip("/")).is_file() or asset not in homepage:
+        raise SystemExit(f"homepage desktop showcase artwork is missing: {asset}")
+if "Koronos native GUI · not yet verified" not in homepage:
+    raise SystemExit("homepage must distinguish desktop previews from native GUI acceptance")
 dashboard = (ROOT / "apps/chimera-ii-os/web/release-closure-dashboard.html").read_text(encoding="utf-8")
 ids = re.findall(r'\{id:"([^"]+)"', text)
 if len(ids) < 48:
