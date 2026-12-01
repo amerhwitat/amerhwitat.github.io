@@ -12,7 +12,7 @@ Marine is a separate OctavianOS desktop environment, alongside **Aurora Wayland 
 
 ## Current implementation
 
-`index.html` is a browser-based design/prototype for the desktop choice and Marine shell layout. It is not the Wayland compositor, native window manager, or boot-time session service. Native launch requires integration with OctavianOS's userspace and session manager.
+`index.html` is a browser-based design/prototype for the desktop choice and Marine shell layout. Its default wallpaper is the edition-owned, repository-hosted `assets/marine-desktop.svg`; it does not depend on an external image CDN and remains available offline. The shared wallpaper picker also offers the supplied concept backgrounds. It is not the Wayland compositor, native window manager, or boot-time session service. Native launch requires integration with OctavianOS's userspace and session manager.
 
 ## Names and interoperability
 
