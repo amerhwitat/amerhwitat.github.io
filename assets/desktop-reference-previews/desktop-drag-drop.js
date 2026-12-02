@@ -73,6 +73,12 @@
     caption.className = 'desktop-dnd-caption';
     caption.textContent = item.title;
     el.append(glyph, caption);
+    if (item.kind !== 'link') el.addEventListener('click', () => {
+      const attr = item.kind === 'window' ? 'data-window' : 'data-panel';
+      const original = [...document.querySelectorAll(sourceSelector)].find(candidate => !candidate.classList.contains('desktop-dnd-shortcut') && candidate.getAttribute(attr) === item.value);
+      if (original) original.click();
+    });
+    attachDraggable(el);
     return el;
   };
   const persistPosition = (id, x, y) => {
@@ -88,7 +94,7 @@
   };
 
   let dragging = null;
-  document.querySelectorAll(sourceSelector).forEach(el => {
+  function attachDraggable(el) {
     el.setAttribute('draggable', 'true');
     el.addEventListener('dragstart', event => {
       const descriptor = descriptorOf(el);
@@ -103,7 +109,11 @@
       el.classList.remove('desktop-dnd-dragging');
       dragging = null;
     });
-  });
+  }
+  document.querySelectorAll(sourceSelector).forEach(attachDraggable);
+  const style = document.createElement('style');
+  style.textContent = '.desktop-dnd-zone{position:relative}.desktop-dnd-shortcut{z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:78px;min-height:78px;padding:7px 4px;border:1px solid #ffffff42;border-radius:12px;background:#102b4780;color:inherit;text-decoration:none;text-align:center;cursor:grab;backdrop-filter:blur(12px);box-shadow:0 8px 24px #00152b35}.desktop-dnd-shortcut:hover,.desktop-dnd-shortcut:focus-visible{background:#6bb8df55;outline:2px solid #8be7ff}.desktop-dnd-glyph{font-size:27px;line-height:1.1}.desktop-dnd-caption{max-width:72px;font-size:11px;overflow-wrap:anywhere}.desktop-dnd-dragging{opacity:.45}';
+  document.head.append(style);
 
   zones.forEach(zone => {
     zone.classList.add('desktop-dnd-zone');
