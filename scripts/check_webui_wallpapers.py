@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 surfaces = {
     "freewin11": {
         "path": "desktops/freewin11.html",
-        "wallpaper": "/assets/wallpapers/freewin11-blue-glass.svg",
+        "wallpaper": "/assets/wallpapers/freewin11-fluent-3840x2160.svg",
         "target": ".wallpaper",
     },
     "octavian-aurora": {
@@ -55,7 +55,7 @@ for desktop, spec in surfaces.items():
         raise SystemExit(f"{desktop}: stale native-session error wording remains")
     if desktop not in mapping or desktop not in picker:
         raise SystemExit(f"{desktop}: mapping/picker has no edition-specific record")
-    if desktop == "freewin11" and "freewin11-blue-glass" not in picker:
+    if desktop == "freewin11" and "freewin11-fluent-3840x2160" not in picker:
         raise SystemExit("FreeWin11 default wallpaper is not selected explicitly")
     if desktop == "octavian-aurora" and "octavian-aurora-brand" not in picker:
         raise SystemExit("Aurora edition wallpaper is not selected explicitly")
