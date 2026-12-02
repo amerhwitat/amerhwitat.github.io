@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/assets/desktop-reference-previews/web-ui-wallpaper-picker.css">
 <link rel="stylesheet" href="/assets/desktop-reference-previews/desktop-tactile-controls.css">
 <style>
-:root{color-scheme:light;--ink:#172b45;--muted:#526982;--blue:#2864bd;--line:#cbd8e8;--glass:#f5f8fddd;--shadow:0 22px 70px #10274435}
+:root{color-scheme:light;--desktop-icon-size:48px;--ink:#172b45;--muted:#526982;--blue:#2864bd;--line:#cbd8e8;--glass:#f5f8fddd;--shadow:0 22px 70px #10274435}
 *{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;height:auto;overflow:auto;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
 body{isolation:isolate;background:linear-gradient(135deg,#9dc7ee 0%,#dce9f8 43%,#b5c9e2 100%)}
 .wallpaper{position:fixed;inset:0;background-color:#174b8c;background-image:url('/assets/wallpapers/freewin11-fluent-3840x2160.svg'),linear-gradient(135deg,#174b8c 0%,#4389c8 48%,#d8efff 100%);background-position:center;background-size:cover;background-repeat:no-repeat;z-index:0;pointer-events:none}
@@ -19,7 +19,7 @@ body{isolation:isolate;background:linear-gradient(135deg,#9dc7ee 0%,#dce9f8 43%,
 .desktop{position:fixed;z-index:1;inset:60px 0 82px;padding:22px;display:grid;grid-template-columns:repeat(auto-fit,92px);grid-auto-rows:100px;align-content:start;gap:12px}
 .shortcut{border:1px solid transparent;border-radius:12px;background:transparent;color:#17385c;text-shadow:0 1px 1px #fff;text-align:center;padding:8px 4px;cursor:pointer}
 .shortcut:hover,.shortcut:focus-visible{background:#ffffff70;border-color:#ffffffbd;outline:0}
-.shortcut .glyph{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 6px;border:1px solid #ffffffb5;border-radius:14px;background:linear-gradient(145deg,#ffffffef,#dce9f7d9);box-shadow:0 5px 16px #2d527322;color:#2864bd}.glyph svg,.glyph img{width:34px;height:34px;display:block}.glyph img{object-fit:contain;border-radius:10px;box-shadow:inset 0 1px 0 #ffffffd0,inset 0 -1px 0 #10274480,0 2px 6px #10274433}.taskbtn svg,.taskbtn img{width:25px;height:25px;display:block;margin:auto}.taskbtn img{object-fit:contain;border-radius:7px;box-shadow:inset 0 1px 0 #ffffffd0,inset 0 -1px 0 #10274480,0 1px 4px #10274433}.app span svg,.app span img{width:26px;height:26px;display:block;margin:auto}.app span img{object-fit:contain;border-radius:7px;box-shadow:inset 0 1px 0 #ffffffd0,inset 0 -1px 0 #10274480,0 1px 4px #10274433}
+.shortcut .glyph{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 6px;border:1px solid #ffffffb5;border-radius:14px;background:linear-gradient(145deg,#ffffffef,#dce9f7d9);box-shadow:0 5px 16px #2d527322;color:#2864bd}.glyph svg,.glyph img{width:calc(var(--desktop-icon-size)*.72);height:calc(var(--desktop-icon-size)*.72);display:block}.glyph img{object-fit:contain;border-radius:10px;box-shadow:inset 0 1px 0 #ffffffd0,inset 0 -1px 0 #10274480,0 2px 6px #10274433}.taskbtn svg,.taskbtn img{width:25px;height:25px;display:block;margin:auto}.taskbtn img{object-fit:contain;border-radius:7px;box-shadow:inset 0 1px 0 #ffffffd0,inset 0 -1px 0 #10274480,0 1px 4px #10274433}.app span svg,.app span img{width:26px;height:26px;display:block;margin:auto}.app span img{object-fit:contain;border-radius:7px;box-shadow:inset 0 1px 0 #ffffffd0,inset 0 -1px 0 #10274480,0 1px 4px #10274433}
 .shortcut small{font-size:11px}
 .widgets{position:fixed;z-index:2;right:24px;top:90px;width:min(300px,calc(100vw - 40px));display:grid;gap:10px}
 .widget{border:1px solid #ffffffc9;border-radius:18px;background:#f7faffbd;backdrop-filter:blur(18px);box-shadow:0 10px 28px #1a42651c;padding:14px}
@@ -108,6 +108,7 @@ html,body{overflow:auto;scrollbar-gutter:stable}.desktop{overflow:auto;overflow-
   <div class="control"><strong>Accessibility</strong><small>Open system settings</small></div>
   <div class="control"><strong>Power</strong><small>System power service</small></div>
  </div>
+ <div class="control"><strong>Desktop icon size</strong><div class="toolbar"><button type="button" data-icon-size="large">Large icons</button><button type="button" data-icon-size="small">Small icons</button></div><input id="iconSize" type="range" min="36" max="72" step="2" value="48" aria-label="Resize desktop icons"></div>
  <div class="hint">These are visual preview controls; live Koronos services are not exposed in this browser page.</div>
 </section>
 <section class="window" id="filesWindow" aria-label="File Explorer preview">
@@ -133,6 +134,8 @@ html,body{overflow:auto;scrollbar-gutter:stable}.desktop{overflow:auto;overflow-
  const showWindow=id=>{closeAll();windows[id].classList.add("open");};
  document.getElementById("startButton").addEventListener("click",()=>panels.startPanel.classList.toggle("open"));
  document.getElementById("controlButton").addEventListener("click",()=>showPanel("controlPanel"));
+ document.querySelectorAll("[data-icon-size]").forEach(button=>button.addEventListener("click",()=>{const size=button.dataset.iconSize==="large"?64:38;document.documentElement.style.setProperty("--desktop-icon-size",size+"px");document.getElementById("iconSize").value=String(size);}));
+ document.getElementById("iconSize").addEventListener("input",event=>document.documentElement.style.setProperty("--desktop-icon-size",event.target.value+"px"));
  document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>showPanel("controlPanel")));
  document.querySelectorAll("[data-window]:not(.shortcut)").forEach(b=>b.addEventListener("click",()=>showWindow(b.dataset.window)));
  const desktop=document.querySelector(".desktop");
