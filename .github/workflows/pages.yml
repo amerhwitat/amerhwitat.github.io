@@ -98,6 +98,7 @@ jobs:
           python3 scripts/check_desktop_wallpapers.py
           node --check assets/desktop-reference-previews/web-ui-wallpaper-picker.js
           python3 scripts/check_webui_wallpapers.py
+          python3 -m unittest scripts/test_freewin11_window_controls.py
       - name: Test site-local link resolution
         run: python3 -m unittest scripts/test_check_site_links.py
       - name: Validate every app catalog destination
@@ -195,6 +196,7 @@ jobs:
           node --check assets/desktop-reference-previews/web-ui-wallpaper-picker.js
           python3 scripts/check_desktop_gallery.py
           python3 scripts/check_webui_wallpapers.py
+          python3 -m unittest scripts/test_freewin11_window_controls.py
           python3 - <<'PY'
           import json
           from pathlib import Path
