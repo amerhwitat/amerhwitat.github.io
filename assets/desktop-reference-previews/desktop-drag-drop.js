@@ -162,7 +162,7 @@
   layout.forEach(item => {
     if (!item || !item.id || !['link','window','panel'].includes(item.kind)) return;
     const original = [...document.querySelectorAll(sourceSelector)].find(candidate => {
-      if (candidate.classList.contains('desktop-dnd-shortcut')) return false;
+      if (!candidate.matches('.shortcut, .deskicon') || candidate.classList.contains('desktop-dnd-shortcut')) return false;
       const descriptor = descriptorOf(candidate);
       return descriptor && descriptor.kind === item.kind && descriptor.value === item.value && candidate.closest(zoneSelector);
     });
