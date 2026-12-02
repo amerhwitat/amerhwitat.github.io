@@ -22,6 +22,15 @@ class DesktopPreviewContracts(unittest.TestCase):
         self.assertIn('document.getElementById(b.dataset.minimize)', page)
         self.assertIn('target.classList.remove("open","active")', page)
 
+    def test_freewin11_large_small_and_continuous_icon_sizes(self):
+        page = self.read("desktops/freewin11.html")
+        self.assertIn("--desktop-icon-size:48px", page)
+        self.assertIn('data-icon-size="large"', page)
+        self.assertIn('data-icon-size="small"', page)
+        self.assertIn('id="iconSize" type="range"', page)
+        self.assertIn('setProperty("--desktop-icon-size"', page)
+        self.assertIn('width:calc(var(--desktop-icon-size)*.72)', page)
+
     def test_freewin11_click_and_drag_contract(self):
         page = self.read("desktops/freewin11.html")
         self.assertIn('if(e.detail===2)showWindow(icon.dataset.window)', page)
