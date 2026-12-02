@@ -6,7 +6,7 @@ if(!desktop)return;
 const group=data.groups.find(g=>g.id===desktop);
 if(!group)return;
 const records=data.forDesktop(desktop);
-if(desktop==='freewin11')records.unshift({id:'freewin11-blue-glass',label:'FreeWin11 · Blue Glass',asset:'/assets/wallpapers/freewin11-blue-glass.svg',primary_edition:'shared'});
+if(desktop==='freewin11')records.unshift({id:'freewin11-fluent-3840x2160',label:'FreeWin11 · Fluent 4K',asset:'/assets/wallpapers/freewin11-fluent-3840x2160.svg',primary_edition:'shared'});
 if(desktop==='octavian-aurora')records.unshift({id:'octavian-aurora-brand',label:'OctavianOS · Aurora Octopus',asset:'/apps/octavianos/aurora/assets/octavian-octopus-aurora.svg',primary_edition:'octavian'});
 if(desktop==='octavian-marine')records.unshift({id:'octavian-marine-brand',label:'OctavianOS · Marine Ocean Glass',asset:'/apps/octavianos/marine/assets/marine-desktop.svg',primary_edition:'octavian'});
 if(!records.length)return;
@@ -18,7 +18,7 @@ let status=document.querySelector('[data-wallpaper-toast]');
 if(!status){status=document.createElement('div');status.className='webui-wallpaper-toast';status.setAttribute('role','status');status.setAttribute('aria-live','polite');document.body.appendChild(status)}
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sectionLabels={chimera:'Chimera primary',octavian:'Octavian primary',shared:'Shared across editions'};
-const wallpaperFallbacks={aurora:'/assets/wallpapers/aurora-glass-gallery.svg',marine:'/assets/wallpapers/marine-blue-gallery.svg',freewin11:'/assets/wallpapers/freewin11-blue-glass.svg',freexp:'/assets/wallpapers/freexp-classic-gallery.svg','octavian-aurora':'/apps/octavianos/aurora/assets/octavian-octopus-aurora.svg','octavian-marine':'/apps/octavianos/marine/assets/marine-desktop.svg',linuxkoronos:'/assets/wallpapers/aurora-glass-gallery.svg'};
+const wallpaperFallbacks={aurora:'/assets/wallpapers/aurora-glass-gallery.svg',marine:'/assets/wallpapers/marine-blue-gallery.svg',freewin11:'/assets/wallpapers/freewin11-fluent-3840x2160.svg',freexp:'/assets/wallpapers/freexp-classic-gallery.svg','octavian-aurora':'/apps/octavianos/aurora/assets/octavian-octopus-aurora.svg','octavian-marine':'/apps/octavianos/marine/assets/marine-desktop.svg',linuxkoronos:'/assets/wallpapers/aurora-glass-gallery.svg'};
 const sections=[...new Set(records.map(record=>record.primary_edition))];
 options.innerHTML=sections.map(primary=>{
   const list=records.filter(record=>record.primary_edition===primary);
@@ -63,6 +63,6 @@ document.addEventListener('click',event=>{
     button.setAttribute('aria-expanded','false');
   }
 });
-const editionDefault=desktop==='freewin11'?'freewin11-blue-glass':desktop==='octavian-aurora'?'octavian-aurora-brand':desktop==='octavian-marine'?'octavian-marine-brand':group.default;
+const editionDefault=desktop==='freewin11'?'freewin11-fluent-3840x2160':desktop==='octavian-aurora'?'octavian-aurora-brand':desktop==='octavian-marine'?'octavian-marine-brand':group.default;
 apply(records.find(record=>record.id===editionDefault)||records[0],false);
 })();

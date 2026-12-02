@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 checks = {
     "FreeWin11": (
         ROOT / "desktops/freewin11.html",
-        "/assets/wallpapers/freewin11-blue-glass.svg",
+        "/assets/wallpapers/freewin11-fluent-3840x2160.svg",
     ),
     "Octavian Aurora": (
         ROOT / "apps/octavianos/aurora/index.html",
