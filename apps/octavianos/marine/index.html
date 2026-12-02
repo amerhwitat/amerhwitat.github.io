@@ -20,6 +20,9 @@ body:before{content:"";position:fixed;inset:0;z-index:0;background:linear-gradie
 .widget{background-color:#062a3fc9}
 .taskbar{background-color:#08263bd9}
 @media(max-width:800px),(max-height:600px){.startmenu{max-height:calc(100vh - 100px);overflow:auto}.widget{max-height:calc(100vh - 130px);overflow:auto}}
+
+/* Keep Marine workspace, widgets and launch panels reachable on short/SVGA displays. */
+html,body{overflow:auto;scrollbar-gutter:stable}.workspace{overflow:auto;overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable both-edges}.widget{max-height:calc(100vh - 110px);overflow:auto;overflow-x:auto;overflow-y:auto}.startmenu{max-height:calc(100vh - 105px);overflow:auto;overflow-x:auto;overflow-y:auto;scrollbar-gutter:stable}.taskbar{max-width:calc(100vw - 24px);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 </style>
 </head>
 <body data-wallpaper-target>
