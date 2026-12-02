@@ -159,8 +159,20 @@
 
   layout.forEach(item => {
     if (!item || !item.id || !['link','window','panel'].includes(item.kind)) return;
-    const zone = zones[0];
-    const shortcut = makeShortcut(item);
-    if (shortcut) zone.append(shortcut);
+    const original = [...document.querySelectorAll(sourceSelector)].find(candidate => {
+      if (candidate.classList.contains('desktop-dnd-shortcut')) return false;
+      const descriptor = descriptorOf(candidate);
+      return descriptor && descriptor.kind === item.kind && descriptor.value === item.value && candidate.closest(zoneSelector);
+    });
+    if (original) {
+      original.dataset.dndKey = item.id;
+      original.classList.add('desktop-dnd-positioned');
+      original.style.position = 'absolute';
+      original.style.left = Math.max(0, Number(item.x) || 0) + 'px';
+      original.style.top = Math.max(0, Number(item.y) || 0) + 'px';
+    } else {
+      const shortcut = makeShortcut(item);
+      if (shortcut) zones[0].append(shortcut);
+    }
   });
 })();
