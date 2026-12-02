@@ -100,8 +100,10 @@
       const descriptor = descriptorOf(el);
       if (!descriptor) { event.preventDefault(); return; }
       const inZone = el.closest(zoneSelector);
-      dragging = {descriptor, existing: !!inZone, element: el};
-      event.dataTransfer.effectAllowed = inZone ? 'move' : 'copy';
+      const isDesktopIcon = el.matches('.shortcut, .deskicon, .desktop-dnd-shortcut');
+      const existing = !!inZone && isDesktopIcon;
+      dragging = {descriptor, existing, element: el};
+      event.dataTransfer.effectAllowed = existing ? 'move' : 'copy';
       event.dataTransfer.setData('text/plain', JSON.stringify(descriptor));
       el.classList.add('desktop-dnd-dragging');
     });
