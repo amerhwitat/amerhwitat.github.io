@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/assets/desktop-reference-previews/desktop-tactile-controls.css">
 <style>
 :root{color-scheme:light;--ink:#172b45;--muted:#526982;--blue:#2864bd;--line:#cbd8e8;--glass:#f5f8fddd;--shadow:0 22px 70px #10274435}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;height:auto;overflow:auto;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
 body{isolation:isolate;background:linear-gradient(135deg,#9dc7ee 0%,#dce9f8 43%,#b5c9e2 100%)}
 .wallpaper{position:fixed;inset:0;background-color:#174b8c;background-image:url('/assets/wallpapers/freewin11-fluent-3840x2160.svg'),linear-gradient(135deg,#174b8c 0%,#4389c8 48%,#d8efff 100%);background-position:center;background-size:cover;background-repeat:no-repeat;z-index:0;pointer-events:none}
 .wallpaper:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 42%,#ffffff55 42.2%,transparent 42.8%),radial-gradient(ellipse at 25% 90%,#7ea6d055,transparent 45%)}
@@ -49,6 +49,9 @@ body{isolation:isolate;background:linear-gradient(135deg,#9dc7ee 0%,#dce9f8 43%,
 .window-body{background:linear-gradient(135deg,#f8fbf5d9,#eaf2fbd9)}
 .webui-wallpaper-options{background-image:linear-gradient(135deg,#07152be8,#123456d9),var(--menu-wallpaper);background-position:center;background-size:cover}
 @media(max-width:800px),(max-height:600px){.panel{max-height:calc(100vh - 100px);overflow:auto}.window{max-height:calc(100vh - 110px)}}
+
+/* Two-axis workspace scrolling, resizable windows and visible shortcut focus. */
+html,body{overflow:auto;scrollbar-gutter:stable}.desktop{overflow:auto;overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable both-edges;grid-auto-flow:row;grid-auto-rows:minmax(100px,auto)}.window{resize:both;max-width:calc(100vw - 26px);max-height:calc(100vh - 100px);overflow:auto;scrollbar-gutter:stable}.window-body{overflow:auto;overflow-x:auto;overflow-y:auto;min-width:0;min-height:0}.shortcut.selected{background:#ffffff90;border-color:#5b91cf;box-shadow:0 0 0 2px #5b91cf55}.shortcut{cursor:grab;user-select:none}.shortcut:active{cursor:grabbing}
 </style>
 </head>
 <body>
@@ -131,7 +134,27 @@ body{isolation:isolate;background:linear-gradient(135deg,#9dc7ee 0%,#dce9f8 43%,
  document.getElementById("startButton").addEventListener("click",()=>panels.startPanel.classList.toggle("open"));
  document.getElementById("controlButton").addEventListener("click",()=>showPanel("controlPanel"));
  document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>showPanel("controlPanel")));
- document.querySelectorAll("[data-window]").forEach(b=>b.addEventListener("click",()=>showWindow(b.dataset.window)));
+ document.querySelectorAll("[data-window]:not(.shortcut)").forEach(b=>b.addEventListener("click",()=>showWindow(b.dataset.window)));
+ const desktop=document.querySelector(".desktop");
+ document.querySelectorAll(".shortcut").forEach(icon=>{
+  icon.draggable=true;
+  icon.addEventListener("click",e=>{
+   document.querySelectorAll(".shortcut").forEach(x=>x.classList.toggle("selected",x===icon));
+   if(e.detail===2)showWindow(icon.dataset.window);
+   else if(e.detail>=3)showPanel("controlPanel");
+  });
+  icon.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain","move:"+icon.dataset.window);e.dataTransfer.effectAllowed="move";});
+ });
+ desktop.addEventListener("dragover",e=>{if(e.dataTransfer.types.includes("text/plain"))e.preventDefault();});
+ desktop.addEventListener("drop",e=>{
+  const value=e.dataTransfer.getData("text/plain");
+  if(value.startsWith("move:")){const id=value.slice(5);const icon=[...desktop.querySelectorAll(".shortcut")].find(x=>x.dataset.window===id);if(icon){e.preventDefault();desktop.append(icon);}}
+  if(value.startsWith("shortcut:")){const id=value.slice(9);const icon=[...desktop.querySelectorAll(".shortcut")].find(x=>x.dataset.window===id);if(icon){e.preventDefault();const copy=icon.cloneNode(true);copy.classList.remove("selected");desktop.append(copy);copy.draggable=true;copy.addEventListener("click",ev=>{document.querySelectorAll(".shortcut").forEach(x=>x.classList.toggle("selected",x===copy));if(ev.detail===2)showWindow(id);else if(ev.detail>=3)showPanel("controlPanel");});copy.addEventListener("dragstart",ev=>{ev.dataTransfer.setData("text/plain","move:"+id);ev.dataTransfer.effectAllowed="move";});}}
+ });
+ document.querySelectorAll(".window .titlebar strong").forEach(title=>{
+  title.draggable=true;
+  title.addEventListener("dragstart",e=>{const id=title.closest(".window").id.replace("Window","");e.dataTransfer.setData("text/plain","shortcut:"+id);e.dataTransfer.effectAllowed="copy";});
+ });
  document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>panels[b.dataset.close].classList.remove("open")));
  // The data attributes contain DOM element IDs (for example "filesWindow"),
  // while the launch map above is keyed by short app names ("files").
