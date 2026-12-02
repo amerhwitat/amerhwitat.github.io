@@ -18,6 +18,9 @@
 .menu{background-color:#07182ad9}
 .dock{background-color:#0c203ad9}
 @media(max-width:800px),(max-height:600px){.window{max-height:calc(100vh - 100px);overflow:auto}.content{max-height:calc(100vh - 210px);overflow:auto}}
+
+/* Keep oversized Aurora windows and desktop surfaces reachable at SVGA and smaller viewports. */
+html,body{overflow:auto;scrollbar-gutter:stable}.desktop{overflow:auto;overflow-x:auto;overflow-y:auto;overscroll-behavior:contain}.window{resize:both;max-width:calc(100vw - 24px);max-height:calc(100vh - 100px);overflow:auto;scrollbar-gutter:stable}.windowbody{min-width:0;max-height:calc(100vh - 120px);overflow:auto;overflow-x:auto;overflow-y:auto}.content{min-width:0;overflow-wrap:anywhere}.dock{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 </style>
 </head>
 <body data-wallpaper-target>
