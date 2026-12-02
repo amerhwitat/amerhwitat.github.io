@@ -1,7 +1,7 @@
 {
   "title": "Three-edition desktop background references",
   "generated": "2026-11-25",
-  "purpose": "Concept desktop backgrounds for ChimeraIIOS, OctavianOS and LinuxKoronos. Artwork only; no native session, installed wallpaper or production claim.",
+  "purpose": "Concept desktop backgrounds for ChimeraIIOS, OctavianOS and LinuxKoronos. Artwork only; no installed wallpaper or production claim.",
   "default_backgrounds": {
     "chimera": "ref-17",
     "octavian": "ref-02",
