@@ -133,8 +133,18 @@ body{isolation:isolate;background:linear-gradient(135deg,#9dc7ee 0%,#dce9f8 43%,
  document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>showPanel("controlPanel")));
  document.querySelectorAll("[data-window]").forEach(b=>b.addEventListener("click",()=>showWindow(b.dataset.window)));
  document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>panels[b.dataset.close].classList.remove("open")));
- document.querySelectorAll("[data-close-window]").forEach(b=>b.addEventListener("click",()=>windows[b.dataset.closeWindow].classList.remove("open")));
- document.querySelectorAll("[data-minimize]").forEach(b=>b.addEventListener("click",()=>windows[b.dataset.minimize].classList.remove("open")));
+ // The data attributes contain DOM element IDs (for example "filesWindow"),
+ // while the launch map above is keyed by short app names ("files").
+ // Resolve these controls by ID so close/minimize never dereference an
+ // undefined map entry.
+ document.querySelectorAll("[data-close-window]").forEach(b=>b.addEventListener("click",()=>{
+  const target=document.getElementById(b.dataset.closeWindow);
+  if(target) target.classList.remove("open","active");
+ }));
+ document.querySelectorAll("[data-minimize]").forEach(b=>b.addEventListener("click",()=>{
+  const target=document.getElementById(b.dataset.minimize);
+  if(target) target.classList.remove("open","active");
+ }));
  const search=document.getElementById("taskSearch"), startSearch=document.getElementById("startSearch");
  const filter=q=>{const v=q.trim().toLowerCase();document.querySelectorAll(".shortcut,.app").forEach(x=>{x.hidden=!!v&&!x.textContent.toLowerCase().includes(v);});};
  search.addEventListener("input",()=>filter(search.value));
