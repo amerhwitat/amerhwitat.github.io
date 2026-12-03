@@ -35,6 +35,17 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <p class="lede">Native Koronos hybrid <strong>BIOS+UEFI</strong> images (Multiboot2, no Linux kernel). Historical November 6 releases are retained below. A new OctavianOS candidate built on November 13 now passes the full-ISO QEMU boot check and all six persistent PID 1 target/firmware cases. It is a CI-verified candidate, not a production release: Live is still a text console, Installer is a no-write dry run, and Recovery is diagnostic-only.</p>
 <div class="grid">
 <article class="card">
+<div class="status warn">Verified boot gates · 2026-12-03 · candidate, not production</div>
+<h3>Chimera II OS — SVGA boot + desktop slice</h3>
+<p class="muted"><code>chimera-ii-os.iso</code><br>1,079,154,688 bytes · amd64 · BIOS + UEFI · Multiboot2 · GRUB 2.12<br>800&times;600 SVGA boot menu, 12-frame Init.mp4 fallback, vertical taskbar, icon views and overflow scrollbars.</p>
+<p class="meta">SHA-256 77e77ad19d40edf7be017797eea95a540b40f4216c9b806dc925c398932bfc8a</p>
+<a class="download" href="https://github.com/amerhwitat/ChimeraIIOS/releases/download/chimera-ii-os-live-2026.12.03-svga/chimera-ii-os.iso">Download ISO</a>
+<a class="download" href="https://github.com/amerhwitat/ChimeraIIOS/releases/download/chimera-ii-os-live-2026.12.03-svga/chimera-ii-os.iso.sha256">SHA-256 file</a>
+<a class="download" href="https://github.com/amerhwitat/ChimeraIIOS/releases/download/chimera-ii-os-live-2026.12.03-svga/chimera-ii-os-evidence.zip">Boot evidence (.zip)</a>
+<a class="download" href="https://github.com/amerhwitat/ChimeraIIOS/releases/tag/chimera-ii-os-live-2026.12.03-svga">Release details</a>
+<p class="muted">On this exact hash: CTest 61/61, interactive Live console (help, echo, idle CPU, <code>pid 1</code>), six-case BIOS+UEFI Live/Installer/Recovery matrix 6/6, and the native installer&rarr;installed&rarr;recovery&rarr;verify chain 4/4. Live remains a text console and this is not production acceptance.</p>
+</article>
+<article class="card">
 <div class="status">Historical release · 6/6 at 2026-11-06 publication</div>
 <h3>Chimera II OS — native Koronos</h3>
 <p class="muted"><code>chimera-ii-native-amd64.iso</code><br>193,198,080 bytes (184 MiB) · amd64 · BIOS + UEFI · Multiboot2 · GRUB 2.12</p>
