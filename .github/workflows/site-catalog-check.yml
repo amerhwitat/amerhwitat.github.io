@@ -19,6 +19,8 @@ on:
       - "apps/chimera-ii-os/web/**"
       - "apps/cpu4096-simulator/public/**"
       - "apps/octavianos/**"
+      - "desktops/freewin11.html"
+      - "scripts/test_desktop_previews.py"
       - "apps/thamudic-scanner/**"
       - "apps/repository-app-explorer/**"
       - "apps/multi-language-repository-studio/**"
@@ -99,6 +101,8 @@ jobs:
             assert any(p["t"] == title for p in pages), f"Missing repository app in search index: {title}"
           print(f"PASS: {len(apps)} apps, {len(repos)} repositories, {len(pages)} indexed pages")
           PY
+      - name: Test hosted desktop preview scrolling, clicks, drag/drop and close behavior
+        run: python3 -m unittest scripts/test_desktop_previews.py
       - name: Validate shared interaction and MAME frontend scripts
         run: |
           node --check site-interactions.js
