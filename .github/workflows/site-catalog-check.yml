@@ -19,6 +19,7 @@ on:
       - "apps/chimera-ii-os/web/**"
       - "apps/cpu4096-simulator/public/**"
       - "apps/octavianos/**"
+      - "assets/desktop-reference-previews/**"
       - "apps/thamudic-scanner/**"
       - "apps/repository-app-explorer/**"
       - "apps/multi-language-repository-studio/**"
@@ -46,6 +47,7 @@ on:
       - "apps/chimera-ii-os/web/**"
       - "apps/cpu4096-simulator/public/**"
       - "apps/octavianos/**"
+      - "assets/desktop-reference-previews/**"
       - "apps/thamudic-scanner/**"
       - "apps/multi-language-repository-studio/**"
       - ".github/workflows/site-catalog-check.yml"
@@ -99,9 +101,10 @@ jobs:
             assert any(p["t"] == title for p in pages), f"Missing repository app in search index: {title}"
           print(f"PASS: {len(apps)} apps, {len(repos)} repositories, {len(pages)} indexed pages")
           PY
-      - name: Validate shared interaction and MAME frontend scripts
+      - name: Validate shared interaction and desktop gadget scripts
         run: |
           node --check site-interactions.js
+          node --check assets/desktop-reference-previews/desktop-live-gadgets.js
           node --check apps/chimera-ii-os/web/mame-center.js
           python3 - <<'PY'
           import json
