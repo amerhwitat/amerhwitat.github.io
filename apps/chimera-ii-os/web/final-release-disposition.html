@@ -15,9 +15,18 @@ ol li{margin:.5em 0}ul li{margin:.35em 0}
 </style></head><body><main>
 <p class="eyebrow">ChimeraIIOS · Koronos · OctavianOS · LinuxKoronos</p>
 <h1>Final release disposition</h1>
-<p>Disposition date: 25 November 2026. This page is the authoritative release-status record. It supersedes any earlier "gates accepted", "matrix passed", "seven-check passed", or "production port" framing elsewhere on this site.</p>
+<p>Disposition date: 3 December 2026. This page is the authoritative release-status record. It supersedes any earlier "gates accepted", "matrix passed", "seven-check passed", or "production port" framing elsewhere on this site.</p>
 <section class="decision"><strong>PRODUCTION RELEASE BLOCKED</strong>
 <p>Production remains blocked. No production ISO has been certified or published. Passing probes, component builds, hosted checks, source-byte parity and harness/CI runs are engineering evidence only. They are not promoted into production acceptance.</p></section>
+<h2>Latest engineering build artifacts — 3 December 2026</h2>
+<p>All three current OS integration branches produced CI artifacts. These artifacts demonstrate build and packaging completion only; they do not supersede the production-blocked disposition or certify a native Koronos runtime.</p>
+<div class="wrap"><table><thead><tr><th>Repository / branch head</th><th>Artifact and digest</th><th>Verified boundary</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/amerhwitat/ChimeraIIOS/actions/runs/47060082035">ChimeraIIOS</a><br><code>14d68f7a6f07566253d3df5b80b8641e3b05c8e2</code></td><td>Structured ISO · 697,965,583 bytes<br><code>b984d28f9e49ef76774ec09ef29d53d943a3f82f35e747c54d9b20d966abb8c8</code></td><td>Structured ISO workflow succeeded and artifact uploaded. No firmware/VM boot or physical NIC acceptance asserted.</td></tr>
+<tr><td><a href="https://github.com/amerhwitat/OctavianOS/actions/runs/47060171960">OctavianOS</a><br><code>f29c9edff2b6f8bf8087134f794d3cfb668654b6</code></td><td>Live desktop ISO · 564,896,019 bytes<br><code>73c737256896d44dac628d3cf23094dfe48e0ac91bb12b05881d2fab57b66dca</code></td><td>Aurora fullscreen UI passed Xvfb checks at 1280×720 and 1920×1080; El Torito/MBR metadata inspected. Verified-ISO publication job was skipped; no firmware/VM boot asserted.</td></tr>
+<tr><td><a href="https://github.com/amerhwitat/LinuxKoronos/actions/runs/47060103245">LinuxKoronos</a><br><code>2e5e85f42500d84cb3c631138221544279153875</code></td><td>Hosted live ISO · 423,945,139 bytes<br><code>4552ec994dacb69997779838a7edb647c19f133dd6ce4762990cdc95c7782e15</code></td><td>Embedded <code>/usr/local/bin/koronos-host</code> matched the smoke-tested host executable byte-for-byte (SHA-256 <code>6119bfa8ce3f55b27137f211591a4daaf7420bcab5d36d6b7f97e3b9c1c958f7</code>). The image boots Debian Linux; it is not a freestanding Koronos kernel ISO.</td></tr>
+</tbody></table></div>
+<p class="note"><strong>Release boundary:</strong> the three build artifacts are not interchangeable and are not evidence of native hardware driver operation, production PID 1, persistent VFS, installer/recovery postconditions, or the six-case production acceptance matrix. The three OS PRs remain open drafts; the website PR remains open. No production ISO release is certified or published.</p>
+
 <h2>Production requirement disposition</h2>
 <div class="wrap"><table><thead><tr><th>Production requirement</th><th>Status</th></tr></thead><tbody>
 <tr><td>Real context switching and timer preemption</td><td class="incomplete">Incomplete</td></tr>
