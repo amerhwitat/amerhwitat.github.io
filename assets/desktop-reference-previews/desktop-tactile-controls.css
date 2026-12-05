@@ -23,3 +23,11 @@
   :where(button,a.shortcut,.shortcut,.taskbtn,.taskapp,.start,.app,.tile,.dock a,.dock button,.deskicon,.taskbar button,.launcher button,[role="button"]){transition:none}
   :where(button,a.shortcut,.shortcut,.taskbtn,.taskapp,.start,.app,.tile,.dock a,.dock button,.deskicon,.taskbar button,.launcher button,[role="button"]):hover{transform:none}
 }
+
+
+/* Movable desktop taskbar/dock: drag it to any edge; vertical docking is automatic. */
+.is-draggable-taskbar{touch-action:pan-y;cursor:grab;user-select:none;z-index:80!important}
+.is-draggable-taskbar:active{cursor:grabbing}
+.is-draggable-taskbar.is-vertical{display:flex!important;flex-direction:column!important;align-items:stretch!important;max-height:calc(100vh - 16px);max-width:calc(100vw - 16px);overflow:auto}
+.is-draggable-taskbar.is-vertical .tasksearch,
+.is-draggable-taskbar.is-vertical .search{width:100%;max-width:180px}
