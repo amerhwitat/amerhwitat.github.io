@@ -76,10 +76,14 @@ h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2) 55%,var(-
 
 .desktop{margin:16px 24px 22px;border:1px solid var(--stroke);border-radius:18px;overflow:hidden;
   background:
-    radial-gradient(600px 340px at 20% 0%,rgba(97,208,255,.20),transparent 60%),
-    radial-gradient(520px 320px at 85% 10%,rgba(169,139,255,.18),transparent 62%),
+    linear-gradient(180deg,rgba(4,10,22,.28),rgba(4,10,22,.62)),
+    url('/apps/chimera-ii-os/web/chimera-hero-3840x2160.svg') center/cover no-repeat,
     linear-gradient(160deg,#08111f,#0b1a2e 55%,#091524);
   position:relative}
+.desktop:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(600px 340px at 20% 0%,rgba(97,208,255,.15),transparent 60%),
+    radial-gradient(520px 320px at 85% 10%,rgba(169,139,255,.13),transparent 62%)}
+.desktop>*{position:relative;z-index:1}
 .dtop{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--stroke);
   background:rgba(6,12,24,.55);font-size:12.5px;color:var(--muted);flex-wrap:wrap}
 .dtop .toleft{display:flex;gap:8px;align-items:center}
