@@ -1,0 +1,37 @@
+{
+  "schema": "chimera-desktop-reference-gallery/v1",
+  "title": "Boot, terminal and app references",
+  "purpose": "User supplied screenshots for desktop and VoiceConnect implementation reference; screenshots are not presented as live system output.",
+  "references": [
+    {
+      "id": "iso-booted",
+      "title": "Booted ISO desktop",
+      "kind": "Desktop session reference",
+      "asset": "/assets/desktop-reference-previews/references/05-iso-booted.webp"
+    },
+    {
+      "id": "boot-menu",
+      "title": "Boot target menu",
+      "kind": "Boot menu reference · SVGA target",
+      "asset": "/assets/desktop-reference-previews/references/06-boot-menu.webp"
+    },
+    {
+      "id": "recovery-terminal",
+      "title": "Recovery terminal",
+      "kind": "Safe recovery shell reference",
+      "asset": "/assets/desktop-reference-previews/references/07-recovery-terminal.webp"
+    },
+    {
+      "id": "desktop-apps",
+      "title": "Desktop apps and panels",
+      "kind": "Desktop app reference",
+      "asset": "/assets/desktop-reference-previews/references/08-desktop-apps.webp"
+    },
+    {
+      "id": "voiceconnect-showcase",
+      "title": "VoiceConnect P2P showcase",
+      "kind": "Voice, video, chat and network GUI reference",
+      "asset": "/assets/desktop-reference-previews/references/voiceconnect-showcase.webp"
+    }
+  ]
+}
