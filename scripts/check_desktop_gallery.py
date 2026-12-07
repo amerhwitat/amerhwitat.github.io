@@ -157,8 +157,8 @@ bg_manifest_path = ROOT / "assets/desktop-reference-previews/BACKGROUNDS.json"
 if not bg_manifest_path.is_file():
     raise SystemExit("desktop background manifest is missing")
 bg_manifest = json.loads(bg_manifest_path.read_text(encoding="utf-8"))
-if bg_manifest.get("asset_count") != 30 or len(bg_manifest.get("images", [])) != 30:
-    raise SystemExit("desktop background manifest must contain all 30 supplied images")
+if bg_manifest.get("asset_count") != 37 or len(bg_manifest.get("images", [])) != 37:
+    raise SystemExit("desktop background manifest must contain all 37 supplied images")
 for record in bg_manifest["images"]:
     target = ROOT / record["asset"].lstrip("/")
     if not target.is_file():
