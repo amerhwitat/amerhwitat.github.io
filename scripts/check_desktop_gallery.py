@@ -25,12 +25,12 @@ homepage_cards = re.findall(r'<article class="showcase-card(?:\s+[^"]*)?"', home
 if len(homepage_cards) != 6:
     raise SystemExit(f"homepage must place all six desktop cards inside one responsive grid; found {len(homepage_cards)}")
 for asset in (
-    "/assets/wallpapers/aurora-glass-3840x2160.svg",
-    "/assets/wallpapers/marine-blue-3840x2160.svg",
-    "/assets/wallpapers/freexp-hills-3840x2160.svg",
-    "/assets/wallpapers/freewin11-fluent-3840x2160.svg",
-    "/apps/octavianos/aurora/assets/octavian-octopus-aurora.svg",
-    "/apps/octavianos/marine/assets/marine-desktop.svg",
+    "/assets/webui-desktop-wallpapers/previews/webui-03.jpg",
+    "/assets/desktop-reference-previews/backgrounds/user-06-blue-sea-waves.webp",
+    "/assets/desktop-reference-previews/backgrounds/user-01-retro-glitch.webp",
+    "/assets/desktop-reference-previews/backgrounds/user-07-chimera-desktop-concept.webp",
+    "/assets/webui-desktop-wallpapers/previews/webui-03.jpg",
+    "/assets/desktop-reference-previews/backgrounds/user-04-blue-lake-sunrise.webp",
 ):
     if not (ROOT / asset.lstrip("/")).is_file() or asset not in homepage:
         raise SystemExit(f"homepage desktop showcase artwork is missing: {asset}")
