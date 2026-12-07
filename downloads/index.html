@@ -174,8 +174,9 @@ background picker. The first image of each edition is its default desktop; Chime
 </div>
 </section>
 
-<p class="notice"><strong>VoiceConnect.</strong> The cross-platform voice/chat client lives in
-<a href="https://github.com/amerhwitat/test">amerhwitat/test</a> &mdash; project notes:
+<p class="notice"><strong>VoiceConnect.</strong> Two implementations exist: the native
+<a href="https://github.com/amerhwitat/VoiceConnect-P2P">VoiceConnect-P2P</a> client released above, and the earlier
+Electron prototype in <a href="https://github.com/amerhwitat/test">amerhwitat/test</a> &mdash; project notes:
 <a href="/articles/voiceconnect/">VoiceConnect articles</a>,
 <a href="/articles/voiceconnect/windows-desktop.html">Windows desktop write-up</a>,
 <a href="/articles/voiceconnect/privacy-security.html">privacy &amp; security review</a>; code:
@@ -183,6 +184,17 @@ background picker. The first image of each edition is its default desktop; Chime
 <a href="https://github.com/amerhwitat/test/pull/10">PR #10</a>. The voice stack sources also ship inside both
 ISOs at <code>/opt/aurora/repo/voice</code>.</p>
 <section>
+<h2>VoiceConnect P2P 0.2.0 &mdash; native release</h2>
+<p class="muted">Native C++17 desktop client (OpenGL + ImGui) with IPv4-first ICE/STUN gathering, LAN discovery, bilingual English/Arabic interface. Published 7 Dec 2026 from <code>VoiceConnect-P2P@3a70949</code>; release notes and checksums on the <a href="https://github.com/amerhwitat/VoiceConnect-P2P/releases/tag/v0.2.0">v0.2.0 release</a>.</p>
+<div class="grid">
+<article class="card"><div class="status">Release asset · Linux x86_64</div><h3>VoiceConnect P2P &mdash; Debian package</h3><p class="muted">6,322,472 bytes &middot; SHA-256 <span class="meta">0229aa2257b682973be2df2fb29fa55d074ca80aeb84159d6bb5d75603ff70e0</span></p><a class="download" href="https://github.com/amerhwitat/VoiceConnect-P2P/releases/download/v0.2.0/voiceconnect-p2p-0.2.0-Linux-x86_64.deb">Download .deb</a></article>
+<article class="card"><div class="status">Release asset · Linux x86_64</div><h3>VoiceConnect P2P &mdash; portable tarball</h3><p class="muted">6,320,749 bytes &middot; SHA-256 <span class="meta">9306b7346bf25ac7d40fe1074eda71eb6af18c4884402de6a78f0d907b178fac</span></p><a class="download" href="https://github.com/amerhwitat/VoiceConnect-P2P/releases/download/v0.2.0/voiceconnect-p2p-0.2.0-Linux-x86_64.tar.gz">Download .tar.gz</a></article>
+<article class="card"><div class="status">CI build &middot; Windows x64</div><h3>VoiceConnect P2P &mdash; MSI / ZIP</h3><p class="muted">Per-machine MSI plus portable ZIP, built by the <code>build-and-package</code> workflow (Windows job green). Artifacts expire; rebuild with <code>packaging\windows\build-msi.ps1</code>.</p><a class="download" href="https://github.com/amerhwitat/VoiceConnect-P2P/actions/workflows/release.yml">Open workflow artifacts</a></article>
+<article class="card"><div class="status">Source build &middot; macOS 11+</div><h3>VoiceConnect P2P &mdash; .app / DMG</h3><p class="muted">Not attached: the macOS runner was unavailable for this run. Build locally with <code>packaging/macos/build-dmg.sh</code>; the bundle declares microphone, camera and local-network usage strings.</p><a class="download" href="https://github.com/amerhwitat/VoiceConnect-P2P/blob/main/docs/PACKAGING.md">Packaging guide</a></article>
+<article class="card"><div class="status">Evidence &middot; interface</div><h3>Desktop UI captures</h3><p class="muted">English and Arabic layouts rendered from the packaged binary; Arabic uses contextual shaping and a mirrored right-to-left layout.</p><a class="download" href="https://github.com/amerhwitat/VoiceConnect-P2P/releases/download/v0.2.0/showcase-en.png">English capture</a> &middot; <a class="download" href="https://github.com/amerhwitat/VoiceConnect-P2P/releases/download/v0.2.0/showcase-ar.png">Arabic capture</a></article>
+<article class="card"><div class="status">Verification &middot; checksums</div><h3>SHA-256 manifest</h3><p class="muted">Checksums for the packages and captures in this release.</p><a class="download" href="https://github.com/amerhwitat/VoiceConnect-P2P/releases/download/v0.2.0/SHA256SUMS.txt">Download SHA256SUMS.txt</a></article>
+</div>
+<p class="muted">Scope of this build: voice, text chat, presence, lobby discovery and ICE/NAT diagnostics. TURN relay allocation, ICE connectivity checks, video and screen sharing are not implemented; see the release notes before relying on it.</p>
 <h2>VoiceConnect build artifacts</h2>
 <p class="muted">Workflow <a href="https://github.com/amerhwitat/test/actions/runs/41320620223">#259</a> · source commit <code>7077e0b56b10</code> · generated 1 Nov 2026. The workflow was still in progress when this index was prepared; the available Linux/macOS outputs below are real CI artifacts. Recheck the run for final status and later Windows output.</p>
 <div class="grid">
