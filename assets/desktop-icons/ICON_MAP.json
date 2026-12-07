@@ -17,7 +17,7 @@
       "cell": "96x96"
     }
   ],
-  "mapped_icon_count": 133,
+  "mapped_icon_count": 134,
   "icons": {
     "7zip": {
       "name": "7-Zip",
@@ -782,10 +782,10 @@
       "source_cell": "b-r5c06-network-manager"
     },
     "voiceconnect": {
-      "name": "VoiceConnect",
-      "asset": "/assets/desktop-icons/beveled/sheet-b/b-r5c07-bluetooth.png",
-      "source_asset": "/assets/desktop-icons/slices/sheet-b/b-r5c07-bluetooth.png",
-      "source_cell": "b-r5c07-bluetooth"
+      "name": "VoiceConnect P2P",
+      "asset": "/assets/desktop-icons/chimera/voiceconnect.svg",
+      "source_asset": "/assets/desktop-icons/chimera/voiceconnect.svg",
+      "source_cell": "original-vector"
     },
     "network": {
       "name": "Network Applications",
