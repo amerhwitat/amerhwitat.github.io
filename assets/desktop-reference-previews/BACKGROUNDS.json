@@ -726,7 +726,8 @@
         "chimera",
         "octavian",
         "linuxkoronos"
-      ]
+      ],
+      "id": "webui-12"
     },
     {
       "label": "32 · Aurora castle at night",
@@ -743,7 +744,8 @@
         "chimera",
         "octavian",
         "linuxkoronos"
-      ]
+      ],
+      "id": "webui-13"
     },
     {
       "label": "33 · Glass desktop screenshot reference",
@@ -760,7 +762,8 @@
         "chimera",
         "octavian",
         "linuxkoronos"
-      ]
+      ],
+      "id": "webui-14"
     },
     {
       "label": "34 · Blue mountain lake sunrise",
@@ -777,7 +780,8 @@
         "chimera",
         "octavian",
         "linuxkoronos"
-      ]
+      ],
+      "id": "webui-15"
     },
     {
       "label": "35 · Pale blue abstract waves",
@@ -794,7 +798,8 @@
         "chimera",
         "octavian",
         "linuxkoronos"
-      ]
+      ],
+      "id": "webui-16"
     },
     {
       "label": "36 · Blue sea abstract waves",
@@ -811,7 +816,8 @@
         "chimera",
         "octavian",
         "linuxkoronos"
-      ]
+      ],
+      "id": "webui-17"
     },
     {
       "label": "37 · Chimera II OS desktop concept",
@@ -828,7 +834,8 @@
         "chimera",
         "octavian",
         "linuxkoronos"
-      ]
+      ],
+      "id": "webui-18"
     }
   ],
   "webui_wallpaper_count": 18
