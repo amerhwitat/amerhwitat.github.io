@@ -166,7 +166,7 @@ for record in bg_manifest["images"]:
     if len(record.get("source_sha256", "")) != 64:
         raise SystemExit(f"supplied background SHA-256 is missing: {record['id']}")
 for rel, needle in (
-    ("desktops/background-references.html", "30 supplied images"),
+    ("desktops/background-references.html", "37 supplied images"),
     ("desktops/index.html", "background-references.html"),
     ("apps/os-desktop-hub/index.html", "background-references.html"),
     ("apps/desktop-showcase/index.html", "background-references.html"),
