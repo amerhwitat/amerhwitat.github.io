@@ -1,6 +1,6 @@
 {
-  "title": "Three-edition desktop background references",
-  "generated": "2026-11-25",
+  "title": "37 supplied concept backgrounds mapped to Web UI desktops",
+  "generated": "2026-12-07",
   "purpose": "Concept desktop backgrounds for ChimeraIIOS, OctavianOS and LinuxKoronos. Artwork only; no installed wallpaper or production claim.",
   "default_backgrounds": {
     "chimera": "ref-17",
@@ -8,7 +8,7 @@
     "linuxkoronos": "ref-01"
   },
   "used_by_all_editions": true,
-  "asset_count": 30,
+  "asset_count": 37,
   "images": [
     {
       "id": "ref-01",
@@ -162,7 +162,7 @@
       "mean_rgb": [
         74.9,
         125.3,
-        149.0
+        149
       ],
       "primary_edition": "octavian",
       "used_by": [
@@ -183,9 +183,9 @@
         1440
       ],
       "mean_rgb": [
-        23.0,
+        23,
         57.8,
-        87.0
+        87
       ],
       "primary_edition": "octavian",
       "used_by": [
@@ -344,7 +344,7 @@
         1024
       ],
       "mean_rgb": [
-        42.0,
+        42,
         56.2,
         84.4
       ],
@@ -390,7 +390,7 @@
         1024
       ],
       "mean_rgb": [
-        17.0,
+        17,
         54.9,
         85.9
       ],
@@ -460,9 +460,9 @@
         720
       ],
       "mean_rgb": [
-        82.0,
-        131.0,
-        204.0
+        82,
+        131,
+        204
       ],
       "primary_edition": "shared",
       "used_by": [
@@ -484,9 +484,9 @@
         619
       ],
       "mean_rgb": [
-        84.0,
-        146.0,
-        148.0
+        84,
+        146,
+        148
       ],
       "primary_edition": "shared",
       "used_by": [
@@ -508,9 +508,9 @@
         953
       ],
       "mean_rgb": [
-        66.0,
-        99.0,
-        145.0
+        66,
+        99,
+        145
       ],
       "primary_edition": "shared",
       "used_by": [
@@ -532,9 +532,9 @@
         900
       ],
       "mean_rgb": [
-        21.0,
-        47.0,
-        82.0
+        21,
+        47,
+        82
       ],
       "primary_edition": "shared",
       "used_by": [
@@ -556,9 +556,9 @@
         2234
       ],
       "mean_rgb": [
-        94.0,
-        64.0,
-        83.0
+        94,
+        64,
+        83
       ],
       "primary_edition": "shared",
       "used_by": [
@@ -580,9 +580,9 @@
         2160
       ],
       "mean_rgb": [
-        51.0,
-        95.0,
-        99.0
+        51,
+        95,
+        99
       ],
       "primary_edition": "shared",
       "used_by": [
@@ -604,9 +604,9 @@
         2160
       ],
       "mean_rgb": [
-        97.0,
-        134.0,
-        104.0
+        97,
+        134,
+        104
       ],
       "primary_edition": "shared",
       "used_by": [
@@ -628,9 +628,9 @@
         1333
       ],
       "mean_rgb": [
-        98.0,
-        72.0,
-        104.0
+        98,
+        72,
+        104
       ],
       "primary_edition": "shared",
       "used_by": [
@@ -652,9 +652,9 @@
         920
       ],
       "mean_rgb": [
-        9.0,
-        78.0,
-        74.0
+        9,
+        78,
+        74
       ],
       "primary_edition": "shared",
       "used_by": [
@@ -676,9 +676,9 @@
         675
       ],
       "mean_rgb": [
-        26.0,
-        89.0,
-        116.0
+        26,
+        89,
+        116
       ],
       "primary_edition": "shared",
       "used_by": [
@@ -700,9 +700,128 @@
         1024
       ],
       "mean_rgb": [
-        101.0,
-        80.0,
-        80.0
+        101,
+        80,
+        80
+      ],
+      "primary_edition": "shared",
+      "used_by": [
+        "chimera",
+        "octavian",
+        "linuxkoronos"
+      ]
+    },
+    {
+      "label": "31 · Retro-glitch Windows 95 artwork",
+      "original_filename": "remote-0d9e8997-276c-4491-a4c5-238727a70315.png",
+      "asset": "/assets/desktop-reference-previews/backgrounds/user-01-retro-glitch.webp",
+      "source_sha256": "8e9f40bf2ed5dc74118f4a7ab08a7d1278a7bcff7b8ada8c55e7a36dd2dfab96",
+      "source_bytes": 1608609,
+      "source_dimensions": [
+        1024,
+        768
+      ],
+      "primary_edition": "shared",
+      "used_by": [
+        "chimera",
+        "octavian",
+        "linuxkoronos"
+      ]
+    },
+    {
+      "label": "32 · Aurora castle at night",
+      "original_filename": "6Jvg1Lyu6gEK3qG8Lkj9O3O5jZHGLVWQoCp3J5oCRJf-hSeX09-KOt0x7MLxf9fu56uCwQgIsUQfMIS_JfcRRHSe8ayMLXIyA6jdHSxNnVHOgdtsinBgReNeq4iqSHLjvrJ1WlPP1oPmE4xSA0iRaYezPELodTCGBItNIR6pdDKMKmBWye2DgBGnkUiWFHBb.jpg",
+      "asset": "/assets/desktop-reference-previews/backgrounds/user-02-aurora-castle.webp",
+      "source_sha256": "34716a54b9e5925044aaf377595d6b7b165f798c2b1c5cf4d04eb6fb15acd18f",
+      "source_bytes": 38584,
+      "source_dimensions": [
+        700,
+        700
+      ],
+      "primary_edition": "shared",
+      "used_by": [
+        "chimera",
+        "octavian",
+        "linuxkoronos"
+      ]
+    },
+    {
+      "label": "33 · Glass desktop screenshot reference",
+      "original_filename": "WsWWtGm1dOKmp4bpDmqoVzbmJumiORkvgQ7fdITpLEF1Vto2ZIA8aKmhfGEhEA0O3IrskXMnA1ktcOrqdZMP9BSEnzo_lZSuX39dsUZXlnKcA2-pbVx7Qk5GNB5vdJaF-eu4oQgycu_8d9zt7ljukdF0bRgzgmES08J1F6tNNZsNX9vK-5QUvd22YxuTv-zK.jpg",
+      "asset": "/assets/desktop-reference-previews/backgrounds/user-03-desktop-reference.webp",
+      "source_sha256": "41e24ac20ba1b732d1b5cf2dbe85bcd63ff13f18c77d4ce0a18bac097537cfea",
+      "source_bytes": 241991,
+      "source_dimensions": [
+        1920,
+        1200
+      ],
+      "primary_edition": "shared",
+      "used_by": [
+        "chimera",
+        "octavian",
+        "linuxkoronos"
+      ]
+    },
+    {
+      "label": "34 · Blue mountain lake sunrise",
+      "original_filename": "8e94a9f3-381e-4f65-a9ac-0606d471842e.png",
+      "asset": "/assets/desktop-reference-previews/backgrounds/user-04-blue-lake-sunrise.webp",
+      "source_sha256": "aa8887c8b89e2da5619d115d89db2127fcc2358ad4c2e7030b80bc606f2e0b5d",
+      "source_bytes": 1903673,
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "primary_edition": "shared",
+      "used_by": [
+        "chimera",
+        "octavian",
+        "linuxkoronos"
+      ]
+    },
+    {
+      "label": "35 · Pale blue abstract waves",
+      "original_filename": "J5LsebUTkriz2b4lf3j6fHFOK3rlay21N67DkBS5zK10mNeJhFfIceqdjTmHnBHKQHeHS1skKasZorTX8RHBjurkQzAqxzV-bNfjaoU4GQXlVLqtqbxCy1RrdKM-ZrlrV94OCv1f7WxvpuuQKfN9GkaB7uZrrBCCWWyd9CXpICVc29kbLD3CuhD33rmCUp8H.jpg",
+      "asset": "/assets/desktop-reference-previews/backgrounds/user-05-pale-blue-waves.webp",
+      "source_sha256": "693071b320b07a95b78d85cd9a732281ce290eec34fbfeb6db47a5ce6228fc4d",
+      "source_bytes": 93856,
+      "source_dimensions": [
+        2309,
+        1299
+      ],
+      "primary_edition": "shared",
+      "used_by": [
+        "chimera",
+        "octavian",
+        "linuxkoronos"
+      ]
+    },
+    {
+      "label": "36 · Blue sea abstract waves",
+      "original_filename": "6e2c3880-ef2e-4784-9003-326117de9131.png",
+      "asset": "/assets/desktop-reference-previews/backgrounds/user-06-blue-sea-waves.webp",
+      "source_sha256": "6e04bfadb843c40fbdcef517108a1b03eccc97b71c1d0e34c5c9ed8e7a9bd8cb",
+      "source_bytes": 1568300,
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "primary_edition": "shared",
+      "used_by": [
+        "chimera",
+        "octavian",
+        "linuxkoronos"
+      ]
+    },
+    {
+      "label": "37 · Chimera II OS desktop concept",
+      "original_filename": "cbce7a23-d6a9-41c6-9ac0-2fe0ed32285e.png",
+      "asset": "/assets/desktop-reference-previews/backgrounds/user-07-chimera-desktop-concept.webp",
+      "source_sha256": "bc67099135423582f370de7c0e0ad71882600cec1868d5c1c359b390a1644d9c",
+      "source_bytes": 2406717,
+      "source_dimensions": [
+        1672,
+        941
       ],
       "primary_edition": "shared",
       "used_by": [
@@ -712,5 +831,5 @@
       ]
     }
   ],
-  "webui_wallpaper_count": 11
+  "webui_wallpaper_count": 18
 }

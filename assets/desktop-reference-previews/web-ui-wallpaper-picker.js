@@ -63,6 +63,6 @@ document.addEventListener('click',event=>{
     button.setAttribute('aria-expanded','false');
   }
 });
-const editionDefault=desktop==='freewin11'?'freewin11-fluent-3840x2160':desktop==='octavian-aurora'?'octavian-aurora-brand':desktop==='octavian-marine'?'octavian-marine-brand':group.default;
+const attachedDefaults={freewin11:'webui-18','octavian-aurora':'webui-13','octavian-marine':'webui-15'}; const editionDefault=attachedDefaults[desktop]||(desktop==='freewin11'?'freewin11-fluent-3840x2160':desktop==='octavian-aurora'?'octavian-aurora-brand':desktop==='octavian-marine'?'octavian-marine-brand':group.default);
 apply(records.find(record=>record.id===editionDefault)||records[0],false);
 })();

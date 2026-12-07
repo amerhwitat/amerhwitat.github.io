@@ -1,0 +1,11 @@
+.showcase-wallpaper-library{margin:22px 0;padding:18px;border:1px solid #ffffff2b;border-radius:18px;background:linear-gradient(145deg,#10253bd9,#081522e8);box-shadow:0 16px 44px #0004}
+.showcase-wallpaper-library h2{margin:0 0 4px;font-size:1.15rem}
+.showcase-wallpaper-library p{margin:0 0 14px;color:#a9bed5;font-size:.85rem}
+.showcase-wallpaper-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:9px;max-height:340px;overflow:auto;padding:2px}
+.showcase-wallpaper-choice{min-width:0;border:1px solid #ffffff24;border-radius:11px;background:#ffffff0b;color:#eff7ff;padding:6px;text-align:left;cursor:pointer;font:inherit}
+.showcase-wallpaper-choice:hover,.showcase-wallpaper-choice:focus-visible{border-color:#58e9ff;background:#58e9ff1c;outline:2px solid #58e9ff55}
+.showcase-wallpaper-choice[aria-pressed=true]{border-color:#58e9ff;box-shadow:0 0 0 2px #58e9ff44}
+.showcase-wallpaper-choice img{display:block;width:100%;height:68px;object-fit:cover;border-radius:7px;margin-bottom:5px}
+.showcase-wallpaper-choice span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem}
+@media(max-width:560px){.showcase-wallpaper-library{padding:13px}.showcase-wallpaper-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+

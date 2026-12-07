@@ -1,18 +1,18 @@
 /* Generated from BACKGROUNDS.json; do not edit by hand.
- * Source SHA-256: 5e6e4976b414c754816e953e902b775f536e12039e16dc4c4406fd6eff979c9b
+ * Source SHA-256: d3a0095ea960d456fec8140a686ba047b08e4cff8d1b295bf3ba6fb6606d3186
  * Concept artwork only. PRODUCTION RELEASE BLOCKED.
  */
 window.WEB_UI_BACKGROUNDS = Object.freeze(Object.assign({
   "schema": "web-ui-background-mapping/v1",
-  "title": "30 supplied concept backgrounds mapped to Web UI desktops",
-  "generated": "2026-11-25",
+  "title": "37 supplied concept backgrounds mapped to Web UI desktops",
+  "generated": "2026-12-07",
   "concept_only": true,
   "release_disposition": "PRODUCTION RELEASE BLOCKED",
   "boundary": "Concept artwork only. No installed wallpaper, native session, compositor, input stack, six-case acceptance or production release is claimed.",
   "source_manifest": "/assets/desktop-reference-previews/BACKGROUNDS.json",
-  "source_manifest_sha256": "5e6e4976b414c754816e953e902b775f536e12039e16dc4c4406fd6eff979c9b",
+  "source_manifest_sha256": "d3a0095ea960d456fec8140a686ba047b08e4cff8d1b295bf3ba6fb6606d3186",
   "grouping_rule": "primary_edition chooses the home Web UI desktops; shared records appear on every surface; LinuxKoronos includes all records because every record lists linuxkoronos in used_by.",
-  "asset_count": 30,
+  "asset_count": 37,
   "groups": [
     {
       "id": "aurora",
@@ -699,7 +699,196 @@ window.WEB_UI_BACKGROUNDS = Object.freeze(Object.assign({
         "octavian-marine",
         "linuxkoronos"
       ]
-    }
+    },
+  {
+    "label": "31 · Retro-glitch Windows 95 artwork",
+    "original_filename": "remote-0d9e8997-276c-4491-a4c5-238727a70315.png",
+    "asset": "/assets/desktop-reference-previews/backgrounds/user-01-retro-glitch.webp",
+    "source_sha256": "8e9f40bf2ed5dc74118f4a7ab08a7d1278a7bcff7b8ada8c55e7a36dd2dfab96",
+    "source_bytes": 1608609,
+    "source_dimensions": [
+      1024,
+      768
+    ],
+    "id": "webui-12",
+    "primary_edition": "shared",
+    "used_by": [
+      "chimera",
+      "octavian",
+      "linuxkoronos"
+    ],
+    "desktops": [
+      "aurora",
+      "marine",
+      "freewin11",
+      "freexp",
+      "octavian-aurora",
+      "octavian-marine",
+      "linuxkoronos"
+    ]
+  },
+  {
+    "label": "32 · Aurora castle at night",
+    "original_filename": "6Jvg1Lyu6gEK3qG8Lkj9O3O5jZHGLVWQoCp3J5oCRJf-hSeX09-KOt0x7MLxf9fu56uCwQgIsUQfMIS_JfcRRHSe8ayMLXIyA6jdHSxNnVHOgdtsinBgReNeq4iqSHLjvrJ1WlPP1oPmE4xSA0iRaYezPELodTCGBItNIR6pdDKMKmBWye2DgBGnkUiWFHBb.jpg",
+    "asset": "/assets/desktop-reference-previews/backgrounds/user-02-aurora-castle.webp",
+    "source_sha256": "34716a54b9e5925044aaf377595d6b7b165f798c2b1c5cf4d04eb6fb15acd18f",
+    "source_bytes": 38584,
+    "source_dimensions": [
+      700,
+      700
+    ],
+    "id": "webui-13",
+    "primary_edition": "shared",
+    "used_by": [
+      "chimera",
+      "octavian",
+      "linuxkoronos"
+    ],
+    "desktops": [
+      "aurora",
+      "marine",
+      "freewin11",
+      "freexp",
+      "octavian-aurora",
+      "octavian-marine",
+      "linuxkoronos"
+    ]
+  },
+  {
+    "label": "33 · Glass desktop screenshot reference",
+    "original_filename": "WsWWtGm1dOKmp4bpDmqoVzbmJumiORkvgQ7fdITpLEF1Vto2ZIA8aKmhfGEhEA0O3IrskXMnA1ktcOrqdZMP9BSEnzo_lZSuX39dsUZXlnKcA2-pbVx7Qk5GNB5vdJaF-eu4oQgycu_8d9zt7ljukdF0bRgzgmES08J1F6tNNZsNX9vK-5QUvd22YxuTv-zK.jpg",
+    "asset": "/assets/desktop-reference-previews/backgrounds/user-03-desktop-reference.webp",
+    "source_sha256": "41e24ac20ba1b732d1b5cf2dbe85bcd63ff13f18c77d4ce0a18bac097537cfea",
+    "source_bytes": 241991,
+    "source_dimensions": [
+      1920,
+      1200
+    ],
+    "id": "webui-14",
+    "primary_edition": "shared",
+    "used_by": [
+      "chimera",
+      "octavian",
+      "linuxkoronos"
+    ],
+    "desktops": [
+      "aurora",
+      "marine",
+      "freewin11",
+      "freexp",
+      "octavian-aurora",
+      "octavian-marine",
+      "linuxkoronos"
+    ]
+  },
+  {
+    "label": "34 · Blue mountain lake sunrise",
+    "original_filename": "8e94a9f3-381e-4f65-a9ac-0606d471842e.png",
+    "asset": "/assets/desktop-reference-previews/backgrounds/user-04-blue-lake-sunrise.webp",
+    "source_sha256": "aa8887c8b89e2da5619d115d89db2127fcc2358ad4c2e7030b80bc606f2e0b5d",
+    "source_bytes": 1903673,
+    "source_dimensions": [
+      1672,
+      941
+    ],
+    "id": "webui-15",
+    "primary_edition": "shared",
+    "used_by": [
+      "chimera",
+      "octavian",
+      "linuxkoronos"
+    ],
+    "desktops": [
+      "aurora",
+      "marine",
+      "freewin11",
+      "freexp",
+      "octavian-aurora",
+      "octavian-marine",
+      "linuxkoronos"
+    ]
+  },
+  {
+    "label": "35 · Pale blue abstract waves",
+    "original_filename": "J5LsebUTkriz2b4lf3j6fHFOK3rlay21N67DkBS5zK10mNeJhFfIceqdjTmHnBHKQHeHS1skKasZorTX8RHBjurkQzAqxzV-bNfjaoU4GQXlVLqtqbxCy1RrdKM-ZrlrV94OCv1f7WxvpuuQKfN9GkaB7uZrrBCCWWyd9CXpICVc29kbLD3CuhD33rmCUp8H.jpg",
+    "asset": "/assets/desktop-reference-previews/backgrounds/user-05-pale-blue-waves.webp",
+    "source_sha256": "693071b320b07a95b78d85cd9a732281ce290eec34fbfeb6db47a5ce6228fc4d",
+    "source_bytes": 93856,
+    "source_dimensions": [
+      2309,
+      1299
+    ],
+    "id": "webui-16",
+    "primary_edition": "shared",
+    "used_by": [
+      "chimera",
+      "octavian",
+      "linuxkoronos"
+    ],
+    "desktops": [
+      "aurora",
+      "marine",
+      "freewin11",
+      "freexp",
+      "octavian-aurora",
+      "octavian-marine",
+      "linuxkoronos"
+    ]
+  },
+  {
+    "label": "36 · Blue sea abstract waves",
+    "original_filename": "6e2c3880-ef2e-4784-9003-326117de9131.png",
+    "asset": "/assets/desktop-reference-previews/backgrounds/user-06-blue-sea-waves.webp",
+    "source_sha256": "6e04bfadb843c40fbdcef517108a1b03eccc97b71c1d0e34c5c9ed8e7a9bd8cb",
+    "source_bytes": 1568300,
+    "source_dimensions": [
+      1672,
+      941
+    ],
+    "id": "webui-17",
+    "primary_edition": "shared",
+    "used_by": [
+      "chimera",
+      "octavian",
+      "linuxkoronos"
+    ],
+    "desktops": [
+      "aurora",
+      "marine",
+      "freewin11",
+      "freexp",
+      "octavian-aurora",
+      "octavian-marine",
+      "linuxkoronos"
+    ]
+  },
+  {
+    "label": "37 · Chimera II OS desktop concept",
+    "original_filename": "cbce7a23-d6a9-41c6-9ac0-2fe0ed32285e.png",
+    "asset": "/assets/desktop-reference-previews/backgrounds/user-07-chimera-desktop-concept.webp",
+    "source_sha256": "bc67099135423582f370de7c0e0ad71882600cec1868d5c1c359b390a1644d9c",
+    "source_bytes": 2406717,
+    "source_dimensions": [
+      1672,
+      941
+    ],
+    "id": "webui-18",
+    "primary_edition": "shared",
+    "used_by": [
+      "chimera",
+      "octavian",
+      "linuxkoronos"
+    ],
+    "desktops": [
+      "aurora",
+      "marine",
+      "freewin11",
+      "freexp",
+      "octavian-aurora",
+      "octavian-marine",
+      "linuxkoronos"
+    ]
+  }
   ]
 }, {
   forDesktop(id){
