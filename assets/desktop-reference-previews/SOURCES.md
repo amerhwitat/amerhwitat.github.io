@@ -16,7 +16,22 @@ All five supplied reference files were consulted for composition, palette, panel
 - `Aurora Wayland Desktop - boot background.jpg`
 - `Aurora-Wayland-Glass-Desktop.png(1).jpg`
 
-These images are **concept artwork**, not boot traces, compositor evidence, input-stack evidence, installed-wallpaper evidence or production certification. No production ISO or native desktop session claim is made by publishing them.
+These images are **concept artwork**, not boot traces, compositor evidence, input-stack evidence, installed-wallpaper evidence or production certification. Native Koronos GUI acceptance is tracked in the release dashboard; these browser captures are not that evidence.
+
+## December 2026 desktop captures and sliced icon library
+
+| Output | What it is | Provenance |
+| --- | --- | --- |
+| `chimera-aurora-shell-20261207.jpg` | Chromium capture of the shipped Chimera II OS Aurora shell with the new sliced application icons, dock, taskbar and wallpaper. | Captured from `desktop/aurora-shell/index.html` served locally on 2026-12-07. 1200 × 873 pixels. |
+| `octavian-aurora-shell-20261207.jpg` | Chromium capture of the shipped OctavianOS Aurora shell with the same icon system. | Captured from `desktop/aurora-shell/index.html` served locally on 2026-12-07. 1200 × 873 pixels. |
+| `sliced-icon-library.png` | Contact sheet of 60 unique app labels (100 tiles total, duplicates retained in the repos). | Sliced by `tools/assets/slice_desktop_icons.py`; OCR labels and box geometry are recorded in `desktop/aurora-shell/assets/icons/sliced/manifest.json`. |
+
+The two icon source sheets are identified by SHA-256:
+
+- `e96b2253-fb69-4f33-a675-aa245fa5a9f5.png` — `28d0203ccdbbcfddb52c5272d96a5ecad124cbe81f060edd7af2ab97e296f415` (50 labels)
+- `4308a40a-64aa-403e-8eba-b586d1e911bf.png` — `a223d2e34fb83e2edc6f3e39421d334d0a115d9a72f8b370ff0b7eb6b4429c50` (50 labels)
+
+Each sliced tile is 120 × 120 RGBA with rounded, feathered corners. The slicer refuses to run when a source hash does not match, and the repository test `tests/desktop/test_desktop_icon_assets.py` verifies every manifest hash, label, shipped reference and icon size.
 
 
 ## Supplied background images (30)

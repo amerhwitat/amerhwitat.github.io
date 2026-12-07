@@ -161,7 +161,8 @@ footer{border-top:1px solid var(--stroke);margin-top:46px;padding:26px 0 44px;co
 
 /* Curated desktop showcase */
 .desktop-showcase{max-width:1380px;margin:44px auto 36px;padding:clamp(22px,4vw,48px);border:1px solid rgba(130,190,255,.2);border-radius:28px;background:linear-gradient(135deg,rgba(13,30,53,.88),rgba(13,19,42,.78));box-shadow:0 30px 90px #0005}.showcase-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}.showcase-heading h2{font:700 clamp(30px,4vw,48px)/1.08 var(--font-d);letter-spacing:-.03em;margin:8px 0}.showcase-heading p{max-width:660px;color:var(--muted);margin:0}.showcase-all,.showcase-launch{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--stroke2);border-radius:999px;padding:10px 15px;font-size:13px;font-weight:650;white-space:nowrap}.showcase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}.showcase-card{overflow:hidden;border:1px solid var(--stroke);border-radius:22px;background:rgba(5,13,27,.72)}.showcase-art{height:clamp(190px,24vw,310px);display:block;position:relative;overflow:hidden;background:#071a37}.showcase-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s ease}.showcase-art:hover img{transform:scale(1.035)}.showcase-chip{position:absolute;left:17px;top:16px;border:1px solid #ffffff50;background:#06162caa;color:#eff8ff;border-radius:999px;padding:7px 11px;font-size:10px;letter-spacing:.1em;backdrop-filter:blur(14px)}.showcase-info{padding:21px}.showcase-title{display:flex;align-items:center;gap:13px}.showcase-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#ffffff12;border:1px solid #ffffff24}.showcase-icon svg{width:34px;height:34px}.showcase-title h3{margin:0;font:700 23px var(--font-d)}.showcase-title small{color:var(--muted);font-size:11px}.showcase-info p{color:#b6c7dc;min-height:48px}.showcase-tags{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 19px}.showcase-tags span{border:1px solid var(--stroke);background:#ffffff08;color:#c6d9ed;border-radius:999px;padding:5px 9px;font-size:11px}.showcase-launch{background:linear-gradient(100deg,#174d70,#45366d);color:#fff}.showcase-note{color:#8fa6c1;font-size:12px;margin:16px 2px 0}@media(max-width:760px){.showcase-heading{align-items:start;flex-direction:column}.showcase-grid{grid-template-columns:1fr}.showcase-art{height:220px}.showcase-info p{min-height:0}}
- .native-session-status{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:18px;padding:13px 15px;border:1px solid rgba(255,190,100,.28);border-radius:14px;background:rgba(64,42,20,.25);color:#f1e2ca}.native-session-status__dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#f1b35c;box-shadow:0 0 14px #f1b35c66}.native-session-status div{display:grid;gap:2px;flex:1}.native-session-status strong{font-size:12px;color:#ffd69c}.native-session-status span{font-size:11px;color:#c7bba9}.native-session-status a{font-size:11px;white-space:nowrap;color:#ffd69c}@media(max-width:640px){.native-session-status{align-items:flex-start;flex-wrap:wrap}.native-session-status a{margin-left:21px}}
+ .native-session-status{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:18px;padding:13px 15px;border:1px solid rgba(72,240,192,.3);border-radius:14px;background:rgba(10,48,60,.38);color:#d9f7f2}.native-session-status__dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#48f0c0;box-shadow:0 0 14px #48f0c0aa}.native-session-status div{display:grid;gap:2px;flex:1}.native-session-status strong{font-size:12px;color:#c8fff3}.native-session-status span{font-size:11px;color:#a9cfdc}.native-session-status a{font-size:11px;white-space:nowrap;color:#9be9ff}@media(max-width:640px){.native-session-status{align-items:flex-start;flex-wrap:wrap}.native-session-status a{margin-left:21px}}
+ .icon-library .icon-sheet{display:block;margin-top:6px;border:1px solid var(--stroke2);border-radius:20px;overflow:hidden;background:#07101f;box-shadow:0 26px 70px #0005}.icon-library .icon-sheet img{display:block;width:100%;height:auto}.icon-library .icon-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.icon-library .icon-facts span{border:1px solid var(--stroke);background:#ffffff08;color:#c6d9ed;border-radius:999px;padding:7px 11px;font-size:11.5px}.icon-library .icon-facts a{color:var(--accent);font-weight:650}
 </style>
   <link rel="stylesheet" href="/site-interactions.css?v=1">
   <link rel="stylesheet" href="/landing-studio.css?v=1">
@@ -232,7 +233,7 @@ footer{border-top:1px solid var(--stroke);margin-top:46px;padding:26px 0 44px;co
         <a href="/downloads/"><span>↓</span> Downloads & wallpapers</a>
       </div>
     </div>
-    <div class="native-session-status" role="status" aria-live="polite"><span class="native-session-status__dot" aria-hidden="true"></span><div><strong>Koronos native GUI · not yet verified</strong><span>Live currently reports a ring-3 text console. Desktop previews and hosted snapshots are not native graphical-session acceptance evidence.</span></div><a href="/project-updates.html">View boot &amp; release evidence ↗</a></div>
+    <div class="native-session-status" role="status" aria-live="polite"><span class="native-session-status__dot" aria-hidden="true"></span><div><strong>Desktop fleet live · six browser workspaces with their own wallpapers and icons</strong><span>Chimera II OS and OctavianOS desktops run in this browser with their edition wallpapers, launchers and the new sliced icon library. Native Koronos GUI boot evidence is tracked separately.</span></div><a href="/project-updates.html">Desktop &amp; boot evidence ↗</a></div>
   </section>
 
   <section class="desktop-showcase" id="desktops" aria-labelledby="desktop-showcase-title">
@@ -264,6 +265,36 @@ footer{border-top:1px solid var(--stroke);margin-top:46px;padding:26px 0 44px;co
       </article>
     </div>
     <p class="showcase-note">Browser previews and hosted Linux prototypes are clearly identified. Each card uses the exact edition wallpaper from its preview; native Koronos compositor and ISO acceptance are tracked separately in the release dashboard.</p>
+    <div class="showcase-grid" style="margin-top:22px">
+      <article class="showcase-card">
+        <a class="showcase-art" href="/apps/chimera-ii-os/web/desktop_experiences.html#aurora" aria-label="Open the Chimera II OS Aurora desktop preview"><img src="/assets/desktop-reference-previews/chimera-aurora-shell-20261207.jpg" alt="Captured Chimera II OS Aurora browser desktop with sliced app icons, wallpaper, dock and open windows" loading="lazy"><span class="showcase-chip">LIVE CAPTURE · 7 DEC 2026</span></a>
+        <div class="showcase-info"><div class="showcase-title"><span class="showcase-icon">◉</span><div><h3>Chimera Aurora shell</h3><small>Captured from the desktop shell · 1200×873</small></div></div><p>Aurora wallpaper, dock, taskbar and the new sliced application icons rendered by the shipped shell, not a mockup.</p><div class="showcase-tags"><span>Sliced icons</span><span>Dock artwork</span><span>SVGA canvas</span></div><a class="showcase-launch" href="/apps/chimera-ii-os/web/desktop_experiences.html#aurora">Open Aurora desktop <b>↗</b></a></div>
+      </article>
+      <article class="showcase-card">
+        <a class="showcase-art" href="/apps/octavianos/aurora/" aria-label="Open the OctavianOS Aurora desktop"><img src="/assets/desktop-reference-previews/octavian-aurora-shell-20261207.jpg" alt="Captured OctavianOS Aurora browser desktop with sliced app icons, wallpaper and dock" loading="lazy"><span class="showcase-chip">LIVE CAPTURE · 7 DEC 2026</span></a>
+        <div class="showcase-info"><div class="showcase-title"><span class="showcase-icon">✦</span><div><h3>Octavian Aurora shell</h3><small>Captured from the desktop shell · 1200×873</small></div></div><p>The OctavianOS shell with its aurora wallpaper, menu bar, dock and the same provenance-tracked icon artwork.</p><div class="showcase-tags"><span>Sliced icons</span><span>Menu bar</span><span>Dock artwork</span></div><a class="showcase-launch" href="/apps/octavianos/aurora/">Open Octavian Aurora <b>↗</b></a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="desktop-showcase icon-library" id="icon-library" aria-labelledby="icon-library-title">
+    <div class="showcase-heading">
+      <div>
+        <span class="eyebrow">DESKTOP ARTWORK · 100 SLICED TILES</span>
+        <h2 id="icon-library-title">One icon library, every desktop.</h2>
+        <p>Every tile is cut from the two supplied showcase sheets at the position of an OCR-read label. The slicer keeps the source-sheet SHA-256, label box and output hash, so an icon can always be traced back to the exact pixels it came from.</p>
+      </div>
+      <a class="showcase-all" href="https://github.com/amerhwitat/ChimeraIIOS/blob/main/desktop/aurora-shell/assets/icons/sliced/manifest.json">Open the provenance manifest ↗</a>
+    </div>
+    <a class="icon-sheet" href="/assets/desktop-reference-previews/sliced-icon-library.png" aria-label="Open the full sliced icon library contact sheet"><img src="/assets/desktop-reference-previews/sliced-icon-library.png" alt="Contact sheet of 60 unique desktop icons sliced from the reference sheets, including Files, Terminal, Settings, Network Manager, media, utilities and desktop profiles" loading="lazy"></a>
+    <div class="icon-facts">
+      <span>100 transparent 120×120 tiles</span>
+      <span>60 unique OCR labels</span>
+      <span>2 source sheets · SHA-256 recorded</span>
+      <span><a href="https://github.com/amerhwitat/ChimeraIIOS/tree/main/desktop/aurora-shell/assets/icons/sliced">Chimera II OS tiles ↗</a></span>
+      <span><a href="https://github.com/amerhwitat/OctavianOS/tree/main/desktop/aurora-shell/assets/icons/sliced">OctavianOS tiles ↗</a></span>
+      <span><a href="https://github.com/amerhwitat/ChimeraIIOS/blob/main/tools/assets/slice_desktop_icons.py">Slicer source ↗</a></span>
+    </div>
   </section>
   <section class="glass hero" id="desktop">
     <div class="hero-head">
