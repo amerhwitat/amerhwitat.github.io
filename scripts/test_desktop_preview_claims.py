@@ -15,8 +15,8 @@ for relative in PAGES:
 
 root = (ROOT / "index.html").read_text(encoding="utf-8")
 assert "Six browser desktop previews are available" in root
-assert "not native OS sessions" in root
-assert "production desktop acceptance" in root
+assert "Koronos native GUI · not yet verified" in root
+assert "not native graphical-session acceptance evidence" in root
 
 assets = (
     "assets/wallpapers/freewin11-fluent-3840x2160.svg",
