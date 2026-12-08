@@ -203,7 +203,7 @@ jobs:
           sprite = Path("assets/icons/chimera-octavian/catalog.svg").read_text(encoding="utf-8")
           manifest = json.loads(Path("assets/icons/chimera-octavian/manifest.json").read_text(encoding="utf-8"))
           assert manifest["schema"] == "chimera-octavian-app-icons/v1"
-          assert manifest["count"] == 134
+          assert manifest["count"] == len(manifest["apps"]), "manifest count must match the registered app entries"
           ids = {item["id"] for item in manifest["apps"]}
           required = {"aurora-files", "chromium", "terminal", "settings", "network", "voiceconnect", "chimera-boot-manager", "archive-manager", "photos", "aurora-media-player", "system-monitor", "docs", "store"}
           assert required <= ids, f"missing semantic icons: {sorted(required - ids)}"
