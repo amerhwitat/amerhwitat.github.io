@@ -203,13 +203,13 @@ jobs:
           sprite = Path("assets/icons/chimera-octavian/catalog.svg").read_text(encoding="utf-8")
           manifest = json.loads(Path("assets/icons/chimera-octavian/manifest.json").read_text(encoding="utf-8"))
           assert manifest["schema"] == "chimera-octavian-app-icons/v1"
-          assert manifest["count"] == 133
+          assert manifest["count"] == 134
           ids = {item["id"] for item in manifest["apps"]}
           required = {"aurora-files", "chromium", "terminal", "settings", "network", "voiceconnect", "chimera-boot-manager", "archive-manager", "photos", "aurora-media-player", "system-monitor", "docs", "store"}
           assert required <= ids, f"missing semantic icons: {sorted(required - ids)}"
           for icon_id in required:
               assert f'id="app-{icon_id}"' in sprite, f"missing sprite symbol app-{icon_id}"
-          print("Desktop icon manifest: PASS (133 registered semantic icons)")
+          print("Desktop icon manifest: PASS (134 registered semantic icons)")
           PY
       - name: Validate landing studio assets and Quick Launch destinations
         run: |
