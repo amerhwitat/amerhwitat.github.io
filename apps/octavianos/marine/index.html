@@ -20,6 +20,16 @@ body:before{content:"";position:fixed;inset:0;z-index:0;background:linear-gradie
 .widget{background-color:#062a3fc9}
 .taskbar{background-color:#08263bd9}
 @media(max-width:800px),(max-height:600px){.startmenu{max-height:calc(100vh - 100px);overflow:auto}.widget{max-height:calc(100vh - 130px);overflow:auto}}
+
+/* Keep the Marine workspace and system panels reachable at SVGA/mobile sizes. */
+.workspace{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#67e6df #05253a}
+.icon-grid{min-height:0}
+.widget{max-height:calc(100vh - 130px);overflow:auto;overscroll-behavior:contain}
+.startmenu{max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain}
+.apps{max-height:calc(100vh - 250px);overflow:auto;scrollbar-width:thin}
+.taskbar{max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:thin}
+@media(max-width:800px),(max-height:600px){.workspace{height:calc(100vh - 38px);padding:12px}.widget{max-height:calc(100vh - 150px)}.startmenu{max-height:calc(100vh - 90px)}.apps{max-height:calc(100vh - 220px)}}
+
 </style>
 </head>
 <body data-wallpaper-target>
