@@ -783,9 +783,9 @@
     },
     "voiceconnect": {
       "name": "VoiceConnect P2P",
-      "asset": "/assets/desktop-icons/chimera/voiceconnect.svg",
-      "source_asset": "/assets/desktop-icons/chimera/voiceconnect.svg",
-      "source_cell": "original-vector"
+      "asset": "/assets/desktop-icons/beveled/sheet-a/a-r5c04-voice-recorder.png",
+      "source_asset": "/assets/desktop-icons/slices/sheet-a/a-r5c04-voice-recorder.png",
+      "source_cell": "a-r5c04-voice-recorder"
     },
     "network": {
       "name": "Network Applications",
