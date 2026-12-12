@@ -783,9 +783,9 @@
     },
     "voiceconnect": {
       "name": "VoiceConnect P2P",
-      "asset": "/assets/desktop-icons/beveled/sheet-a/a-r5c04-voice-recorder.png",
-      "source_asset": "/assets/desktop-icons/slices/sheet-a/a-r5c04-voice-recorder.png",
-      "source_cell": "a-r5c04-voice-recorder"
+      "asset": "/assets/desktop-icons/beveled/sheet-b/b-r5c07-bluetooth.png",
+      "source_asset": "/assets/desktop-icons/slices/sheet-b/b-r5c07-bluetooth.png",
+      "source_cell": "b-r5c07-bluetooth"
     },
     "network": {
       "name": "Network Applications",
