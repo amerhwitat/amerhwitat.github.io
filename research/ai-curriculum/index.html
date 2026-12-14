@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI & Computing Curriculum — Amer Hwitat Research</title>
+<meta name="description" content="Source-attributed learning notes and reproducible training work covering cryptography, blockchain, CNNs, RNNs, transformers, reinforcement learning and core computing.">
+<meta name="theme-color" content="#07101e">
+<style>
+:root{color-scheme:dark;--bg:#07101e;--panel:#101d31;--line:#29415e;--text:#eaf2ff;--muted:#a5b5ca;--cyan:#65d7ff;--violet:#b59aff;--green:#6ce6c1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 12% 0%,#153354 0,transparent 65%),radial-gradient(800px 500px at 90% 0%,#29204d 0,transparent 65%),var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1120px;margin:auto;padding:28px 22px 70px}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-bottom:30px}.hero,.card,.status{background:linear-gradient(145deg,rgba(19,36,60,.94),rgba(10,20,36,.92));border:1px solid var(--line);border-radius:20px}
+.hero{padding:clamp(24px,5vw,52px);box-shadow:0 24px 80px #0005} .eyebrow{color:var(--green);font:12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.08;margin:12px 0}h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--green));color:transparent;background-clip:text}
+.lead{max-width:800px;color:var(--muted);font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.actions a{border:1px solid #42617f;border-radius:12px;padding:9px 14px}
+section{margin:34px 0}h2{font-size:23px;margin:0 0 14px}h3{font-size:17px;margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.card{padding:19px}.card p{color:var(--muted);margin:0}.tag{font:11px ui-monospace,monospace;color:var(--green);text-transform:uppercase;letter-spacing:.08em}.status{padding:18px 20px;color:var(--muted)}.status strong{color:var(--text)}
+ul{padding-left:20px;color:var(--muted)}li{margin:5px 0}.sources{columns:2;column-gap:34px}.sources li{break-inside:avoid;margin-bottom:8px}footer{border-top:1px solid var(--line);margin-top:44px;padding-top:20px;color:var(--muted);font-size:13px}
+@media(max-width:640px){.sources{columns:1}.lead{font-size:16px}}
+</style>
+</head>
+<body><main class="wrap">
+<nav aria-label="Main navigation"><a href="/">Portfolio home</a><a href="/downloads/">Downloads</a><a href="/repository-hub.html">All projects</a><a href="https://github.com/amerhwitat/ChimeraIIOS">ChimeraIIOS source</a></nav>
+<header class="hero">
+<div class="eyebrow">Research curriculum · versioned source notes</div>
+<h1><span>AI & Computing</span><br>Knowledge and Training Lab</h1>
+<p class="lead">A shared, source-attributed curriculum for the ChimeraIIOS ecosystem, OctavianOS, LinuxKoronos and VoiceConnect-P2P. It connects foundational concepts to practical uses, implementation boundaries, evaluation and reproducible training.</p>
+<div class="actions"><a href="https://github.com/amerhwitat/ChimeraIIOS/tree/feat/trainable-rnn-language-model/data/neural">Canonical knowledge database</a><a href="https://github.com/amerhwitat/ChimeraIIOS/pull/415">Curriculum integration PR</a><a href="https://github.com/amerhwitat/ChimeraIIOS/actions/workflows/trainable-rnn-lm.yml">Training workflow</a></div>
+</header>
+<section><h2>Core curriculum</h2><div class="grid">
+<article class="card"><div class="tag">Cryptography</div><h3>Crypto foundations</h3><p>Symmetric and public-key cryptography, authenticated encryption, hashes, MACs, signatures, key derivation, randomness, key management, TLS, identity, post-quantum migration and protocol design. Cryptography is security engineering—not a model family.</p></article>
+<article class="card"><div class="tag">Blockchain</div><h3>Cryptocurrency systems</h3><p>Transactions, UTXO/account models, hashes, Merkle structures, wallets, key custody, consensus, proof of work, proof of stake, smart contracts, gas, finality, bridges, oracle risks and threat models. Educational material only, not investment guidance.</p></article>
+<article class="card"><div class="tag">Computer vision</div><h3>CNN architectures</h3><p>Convolution, kernels, channels, stride, padding, dilation, receptive fields, pooling, normalization, residual networks, transfer learning, classification, detection, segmentation and robust evaluation.</p></article>
+<article class="card"><div class="tag">Sequence learning</div><h3>RNN, LSTM and GRU</h3><p>Hidden state, sequence modeling, backpropagation through time, vanishing/exploding gradients, gates, language modeling, telemetry and time-series applications.</p></article>
+<article class="card"><div class="tag">Modern AI</div><h3>Attention, transformers and LLMs</h3><p>Tokenization, embeddings, self-attention, positional information, pretraining, fine-tuning, retrieval-augmented generation, context windows, inference cost and hallucination evaluation.</p></article>
+<article class="card"><div class="tag">Decision learning</div><h3>Reinforcement learning</h3><p>Markov decision processes, reward design, policies, value functions, exploration, Monte Carlo, temporal-difference learning, policy gradients, actor-critic methods and safe simulation.</p></article>
+<article class="card"><div class="tag">Foundations</div><h3>Mathematics and statistics</h3><p>Linear algebra, tensors, calculus, probability, distributions, optimization, numerical stability, sampling, uncertainty and generalization.</p></article>
+<article class="card"><div class="tag">Engineering</div><h3>Data, evaluation and MLOps</h3><p>Data provenance, leakage prevention, preprocessing, splits, metrics, calibration, reproducibility, model cards, hashes, dependency security, monitoring and rollback.</p></article>
+<article class="card"><div class="tag">Systems</div><h3>OS, networks and distributed systems</h3><p>Processes, scheduling, memory, filesystems, boot, syscalls, TCP/UDP, DNS, NAT traversal, consensus, replication, partial failure, fault tolerance and secure service boundaries.</p></article>
+<article class="card"><div class="tag">Trust</div><h3>Cybersecurity and responsible AI</h3><p>Threat modeling, least privilege, secure development, privacy, consent, fairness, human oversight, vulnerability response and safety constraints.</p></article>
+</div></section>
+<section><h2>How the models are used</h2><div class="grid">
+<article class="card"><h3>RNN knowledge scorer</h3><p>A small character-level RNN learns next-character patterns from reviewed summaries. It can rank or score text candidates for exploratory knowledge retrieval. It is not an LLM, does not understand protocol semantics, and must never authorize commands or security decisions.</p></article>
+<article class="card"><h3>CNN training pipeline</h3><p>A compact NumPy CNN smoke experiment trains on deterministic synthetic 8×8 geometric patterns. It verifies convolution, ReLU, max-pooling, gradients, validation and JSON checkpoint persistence. It is not a production vision model and is not trained on application user data.</p></article>
+<article class="card"><h3>Cryptographic knowledge base</h3><p>Cryptographic topics are stored as reviewed source-linked engineering notes. Correct cryptographic behavior comes from vetted standards and reviewed implementations, not from asking a neural network to invent ciphers, keys or security protocols.</p></article>
+</div></section>
+<section><h2>Application-specific focus</h2><div class="grid">
+<article class="card"><h3>ChimeraIIOS</h3><p>General computing, kernel and boot architecture, command/ISA references, security, Arabic/Unicode localization, ML fundamentals and model provenance.</p><p><a href="https://github.com/amerhwitat/ChimeraIIOS/tree/feat/trainable-rnn-language-model/data/neural">Knowledge database and training files</a></p></article>
+<article class="card"><h3>OctavianOS</h3><p>Kernel scheduling, process/context switching, initramfs and PID 1, VFS, boot evidence, systems engineering and shared AI foundations.</p><p><a href="https://github.com/amerhwitat/OctavianOS/tree/ai/training-audit-20261215/runtime/cognition">Cognition and knowledge files</a></p></article>
+<article class="card"><h3>LinuxKoronos</h3><p>Native OS architecture, syscall and filesystem semantics, scheduler behavior, boot acceptance, secure development and ML experiment tracking.</p><p><a href="https://github.com/amerhwitat/LinuxKoronos/tree/ai/training-audit-20261215/data/neural">Knowledge and model files</a></p></article>
+<article class="card"><h3>VoiceConnect-P2P</h3><p>Cryptographic identity, key lifecycle, authenticated sessions, ICE/STUN/TURN, WebRTC media/data security, realtime QoS and network validation.</p><p><a href="https://github.com/amerhwitat/VoiceConnect-P2P/tree/ai/training-audit-20261215/data/neural">Knowledge and model files</a></p></article>
+</div></section>
+<section><h2>Training evidence and boundaries</h2><div class="status"><strong>Evidence policy:</strong> a knowledge summary is not training. A model is recorded as trained only when a reproducible run completes and saves a checkpoint, dataset/checkpoint hashes, configuration, metrics and validation result. Synthetic CNN results are labeled as smoke experiments. Application-domain CNN training requires licensed, representative application data and task-specific labels. RNN text scoring is advisory only. No ChatGPT private weights or hidden model state are exported into these repositories.</div></section>
+<section><h2>Selected primary references</h2><ul class="sources">
+<li><a href="https://csrc.nist.gov/Projects/cryptographic-standards-and-guidelines">NIST cryptographic standards and guidelines</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203 — ML-KEM</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/204/final">NIST FIPS 204 — ML-DSA</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/205/final">NIST FIPS 205 — SLH-DSA</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/197/final">NIST FIPS 197 — AES</a></li>
+<li><a href="https://cs231n.stanford.edu/">Stanford CS231n — computer vision</a></li>
+<li><a href="https://cs231n.github.io/convolutional-networks/">Stanford convolutional networks notes</a></li>
+<li><a href="https://docs.pytorch.org/tutorials/">PyTorch tutorials</a></li>
+<li><a href="https://docs.pytorch.org/examples/">PyTorch CNN/RNN examples</a></li>
+<li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></li>
+<li><a href="https://huggingface.co/learn/nlp-course/chapter1/1">Hugging Face NLP course</a></li>
+<li><a href="https://mitpress.ublish.com/book/reinforcement-learning-an-introduction-2">Sutton & Barto — Reinforcement Learning</a></li>
+<li><a href="https://scikit-learn.org/stable/getting_started.html">scikit-learn learning guide</a></li>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn common pitfalls</a></li>
+<li><a href="https://ethereum.org/developers/docs/intro-to-ethereum/">Ethereum technical introduction</a></li>
+<li><a href="https://btcinformation.org/en/developer-guide">Bitcoin developer guide</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8445.html">IETF RFC 8445 — ICE</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9846.html">IETF RFC 9846 — TLS 1.3</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST Secure Software Development Framework</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a></li>
+<li><a href="https://www.deeplearningbook.org/">Deep Learning textbook</a></li>
+</ul></section>
+<footer>Source-linked educational summaries are concise study notes, not reproductions of source documents. Respect upstream licenses and attribution. Training checkpoints and their validation evidence are tracked in each repository's JSON registry and GitHub Actions history. <a href="/">Return to portfolio</a>.</footer>
+</main></body></html>
