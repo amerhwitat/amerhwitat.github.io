@@ -28,6 +28,7 @@ assert "queue.fal.run" in worker and "env.FAL_KEY" in worker
 assert "Authorization" in worker and "Access-Control-Allow-Origin" in worker
 assert "endpoint" in config and "FAL_KEY" not in config
 assert css.count("{")==css.count("}"), "unbalanced assistant CSS"
-assert "api_key" not in js.lower() and "fal_key" not in js.lower(), "provider secret must not be exposed"
+assert "api_key" not in js.lower(), "API credentials must not be exposed"
+assert "fal_key" not in js.lower(), "provider secret name must not be exposed in browser code"
 assert "FAL_KEY" not in config, "provider secret must not be exposed in frontend config"
 print(f"Smart assistant contract: PASS ({len(db['entries'])} records, {v}-char RNN vocabulary, hidden={h})")
