@@ -51,6 +51,13 @@ The portfolio Apple source tree is centralized at [`general/Apple-Implementation
 
 The `apple/` directory contains a native SwiftUI/Xcode companion shell for iOS/iPadOS and macOS. `apple/project.yml` is generated with XcodeGen and validated on a macOS GitHub Actions runner. The companion consumes public portfolio metadata and does not replace the canonical web source.
 
+
+## AI & Computing Curriculum
+
+- **[AI & Computing Knowledge and Training Lab](https://amerhwitat.github.io/research/ai-curriculum/):** source-attributed curriculum covering cryptography, cryptocurrency/blockchain, CNNs, RNNs, transformers/LLMs, reinforcement learning, mathematics, data engineering, MLOps, cybersecurity, networking and operating systems.
+- **Canonical reviewed knowledge database:** [ChimeraIIOS curriculum branch](https://github.com/amerhwitat/ChimeraIIOS/tree/feat/trainable-rnn-language-model/data/neural).
+- The curriculum distinguishes curated notes from trained weights. RNN training is a small advisory character-level model; CNN workflow uses a synthetic-shape smoke task and is not an application-domain vision model. See each repository's training registry and Actions logs for actual run evidence.
+
 ## Chimera II OS public research index
 
 - **Public index:** `chimera/index.html`
