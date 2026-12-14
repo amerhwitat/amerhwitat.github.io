@@ -19,7 +19,7 @@ assert len(model["Why"])==v and all(len(row)==h for row in model["Why"])
 assert len(model["bh"])==h and len(model["by"])==v
 for marker in ['id="workspace"','id="assistant"','id="media-studio"','/smart-assistant.js','/smart-assistant.css']:
     assert marker in html, f"missing homepage integration: {marker}"
-for marker in ["assistant-form","assistant-question","assistant-stop","assistant-continue","assistant-abort","assistant-export","assistant-clear","assistant-speak","assistant-stop-speech","media-form","media-kind","media-prompt","media-output"]:
+for marker in ["assistant-form","assistant-question","assistant-stop","assistant-continue","assistant-abort","assistant-export","assistant-clear","assistant-speak","assistant-stop-speech","media-form","media-kind","media-prompt","media-output","media-stop","media-status"]:
     assert f'id="{marker}"' in html, f"missing UI control {marker}"
 for marker in ["AbortController","sessionStorage","wikipedia.org/w/api.php","speechSynthesis","AMER_MEDIA_CONFIG","trained-knowledge-rnn.json"]:
     assert marker in js, f"missing assistant capability {marker}"
