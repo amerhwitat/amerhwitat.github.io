@@ -34,7 +34,7 @@ let mediaController=null;
 $("media-stop").addEventListener("click",()=>{mediaController?.abort();$("media-status").textContent="Media wait cancelled. The provider job may continue remotely."});
 $("media-form").addEventListener("submit",async e=>{
  e.preventDefault();const kind=$("media-kind").value,prompt=$("media-prompt").value.trim(),out=$("media-output"),status=$("media-status"),endpoint=window.AMER_MEDIA_CONFIG?.endpoint;
- if(!prompt)return;if(!endpoint){out.textContent="Media service is not connected. Deploy workers/media-api, configure its FAL_KEY secret, and set window.AMER_MEDIA_CONFIG.endpoint to its /api/generate URL.";return}
+ if(!prompt)return;if(!endpoint){out.textContent="Media service is not connected. Deploy workers/media-api, configure the provider secret, and set window.AMER_MEDIA_CONFIG.endpoint to its /api/generate URL.";return}
  mediaController?.abort();mediaController=new AbortController();const signal=mediaController.signal;$("media-stop").disabled=false;out.textContent="Submitting "+kind+" generation…";status.textContent="Connecting to secure media service";
  try{
   const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,prompt,site:"amerhwitat.github.io"}),signal});
