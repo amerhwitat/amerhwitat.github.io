@@ -6,6 +6,8 @@ root=Path(".")
 html=(root/"index.html").read_text(encoding="utf-8")
 js=(root/"smart-assistant.js").read_text(encoding="utf-8")
 css=(root/"smart-assistant.css").read_text(encoding="utf-8")
+worker=(root/"workers/media-api/index.js").read_text(encoding="utf-8")
+config=(root/"media-config.js").read_text(encoding="utf-8")
 db=json.loads((root/"assets/ai/knowledge_database.json").read_text(encoding="utf-8"))
 model=json.loads((root/"assets/ai/trained-knowledge-rnn.json").read_text(encoding="utf-8"))
 assert len(db.get("entries",[])) >= 40, "knowledge corpus unexpectedly small"
@@ -22,6 +24,10 @@ for marker in ["assistant-form","assistant-question","assistant-stop","assistant
 for marker in ["AbortController","sessionStorage","wikipedia.org/w/api.php","speechSynthesis","AMER_MEDIA_CONFIG","trained-knowledge-rnn.json"]:
     assert marker in js, f"missing assistant capability {marker}"
 assert "localStorage" not in js, "chat data must remain temporary"
+assert "queue.fal.run" in worker and "env.FAL_KEY" in worker
+assert "Authorization" in worker and "Access-Control-Allow-Origin" in worker
+assert "endpoint" in config and "FAL_KEY" not in config
 assert css.count("{")==css.count("}"), "unbalanced assistant CSS"
 assert "api_key" not in js.lower() and "fal_key" not in js.lower(), "provider secret must not be exposed"
+assert "FAL_KEY" not in config, "provider secret must not be exposed in frontend config"
 print(f"Smart assistant contract: PASS ({len(db['entries'])} records, {v}-char RNN vocabulary, hidden={h})")
