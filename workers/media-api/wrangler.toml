@@ -1,0 +1,7 @@
+name = "amerhwitat-media-api"
+main = "index.js"
+compatibility_date = "2026-12-15"
+workers_dev = true
+
+# Configure FAL_KEY as a Worker secret:
+# npx wrangler secret put FAL_KEY
