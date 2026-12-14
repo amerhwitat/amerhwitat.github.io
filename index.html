@@ -165,6 +165,7 @@ footer{border-top:1px solid var(--stroke);margin-top:46px;padding:26px 0 44px;co
  .icon-library .icon-sheet{display:block;margin-top:6px;border:1px solid var(--stroke2);border-radius:20px;overflow:hidden;background:#07101f;box-shadow:0 26px 70px #0005}.icon-library .icon-sheet img{display:block;width:100%;height:auto}.icon-library .icon-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.icon-library .icon-facts span{border:1px solid var(--stroke);background:#ffffff08;color:#c6d9ed;border-radius:999px;padding:7px 11px;font-size:11.5px}.icon-library .icon-facts a{color:var(--accent);font-weight:650}
 </style>
   <link rel="stylesheet" href="/site-interactions.css?v=1">
+  <link rel="stylesheet" href="/smart-assistant.css?v=1">
   <link rel="stylesheet" href="/landing-studio.css?v=1">
 </head>
 <body>
@@ -174,6 +175,9 @@ footer{border-top:1px solid var(--stroke);margin-top:46px;padding:26px 0 44px;co
   <div class="brand"><span class="dot"></span><span>Amer Hwitat · <span class="lang" data-en="Chimera II OS" data-ar="كيميرا II">Chimera II OS</span></span></div>
   <nav class="links">
     <a href="#apps" class="lang" data-en="Portfolio" data-ar="الأعمال">Portfolio</a>
+    <a href="#workspace">Workspace</a>
+    <a href="#assistant">Smart assistant</a>
+    <a href="#media-studio">Media studio</a>
     <a href="#research" class="lang" data-en="Research Platform" data-ar="منصة البحث">Research Platform</a>
     <a href="#research" class="lang" data-en="NLP Translator" data-ar="مترجم اللغة">NLP Translator</a>
     <a href="#desktops">Desktops</a><a href="#desktop" class="lang" data-en="OS Simulator" data-ar="محاكي النظام">OS Simulator</a>
@@ -386,6 +390,78 @@ footer{border-top:1px solid var(--stroke);margin-top:46px;padding:26px 0 44px;co
       <div class="wthumb" style="background-image:url('assets/wallpapers/marine-blue-3840x2160.svg')"><span>Marine Blue · 4K</span></div>
       <div class="wthumb" style="background-image:url('assets/wallpapers/freexp-hills-3840x2160.svg')"><span>FreeXP Hills · 4K</span></div>
       <div class="wthumb" style="background-image:url('assets/wallpapers/freewin11-fluent-3840x2160.svg')"><span>FreeWin11 Fluent · 4K</span></div>
+    </div>
+  </section>
+
+  <section id="workspace" aria-label="Portfolio workspace hub">
+    <h2 class="group">Workspace launchpad</h2>
+    <div class="assistant-workspace">
+      <a class="workspace-link" href="#assistant"><b>◈ Smart knowledge assistant</b><span>Ask questions · inspect sources · search the public web</span></a>
+      <a class="workspace-link" href="#media-studio"><b>✧ Audio & video studio</b><span>Read answers aloud and connect media generation</span></a>
+      <a class="workspace-link" href="#apps"><b>▦ Application catalogue</b><span>Browse applications and interactive demos</span></a>
+      <a class="workspace-link" href="/repository-hub.html"><b>⌘ Repository hub</b><span>Explore source repositories and project status</span></a>
+      <a class="workspace-link" href="/research/ai-curriculum/"><b>⌁ AI & computing curriculum</b><span>Cryptography, CNN, RNN, LLM and systems notes</span></a>
+      <a class="workspace-link" href="/downloads/"><b>↓ Downloads & wallpapers</b><span>Browse published artwork and artifacts</span></a>
+    </div>
+  </section>
+
+  <section id="assistant" class="assistant-section" aria-labelledby="assistant-title">
+    <div class="assistant-head">
+      <div><div class="eyebrow">LOCAL KNOWLEDGE MODEL · LIVE SOURCE SEARCH</div>
+        <h2 class="group" id="assistant-title">Smart research assistant</h2>
+        <p>Search the reviewed JSON knowledge database, rank matching passages with the trained RNN checkpoint, and compare them with public web search results. Each stage is shown as it runs.</p>
+      </div><span class="assistant-badge">● Browser-side retrieval</span>
+    </div>
+    <div class="assistant-layout">
+      <aside class="assistant-panel">
+        <h3>Model activity</h3><div class="assistant-state" id="assistant-model-state" aria-live="polite">Initializing…</div>
+        <ol class="assistant-steps" id="assistant-steps" aria-label="Assistant processing stages">
+          <li data-step="0">01 · Load knowledge and trained checkpoint</li>
+          <li data-step="1">02 · Retrieve and rank local knowledge</li>
+          <li data-step="2">03 · Search public web references</li>
+          <li data-step="3">04 · Compare evidence</li>
+          <li data-step="4">05 · Present final answer</li>
+        </ol>
+        <p class="assistant-privacy">Temporary chat history is stored in this browser tab only. It is not uploaded to the website or GitHub.</p>
+      </aside>
+      <div class="assistant-panel assistant-main">
+        <div class="assistant-messages" id="assistant-messages" aria-live="polite" aria-relevant="additions">
+          <article class="assistant-message assistant"><div class="message-label">Assistant</div><p>Welcome. Ask a question about computing, operating systems, cryptography, AI, networking, science or other topics in the knowledge database. I will show local matches, web search steps and linked sources separately.</p></article>
+        </div>
+        <form class="assistant-composer" id="assistant-form">
+          <label for="assistant-question">Your question</label>
+          <textarea id="assistant-question" rows="3" maxlength="2000" placeholder="Ask a question… e.g. Explain how ICE, STUN and TURN work together." required></textarea>
+          <div class="assistant-actions">
+            <button class="assistant-btn primary" type="submit">Ask the smart model</button>
+            <button class="assistant-btn" type="button" id="assistant-stop" disabled>Stop</button>
+            <button class="assistant-btn" type="button" id="assistant-continue" disabled>Continue</button>
+            <button class="assistant-btn" type="button" id="assistant-abort" disabled>Abort</button>
+          </div>
+          <div class="assistant-status-line" id="assistant-status" role="status" aria-live="polite">Ready</div>
+          <div class="assistant-actions">
+            <button class="assistant-btn" type="button" id="assistant-export">Export temporary chat JSON</button>
+            <button class="assistant-btn" type="button" id="assistant-clear">Clear session history</button>
+            <button class="assistant-btn" type="button" id="assistant-speak">Read answer aloud</button>
+            <button class="assistant-btn" type="button" id="assistant-stop-speech">Stop speech</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="media-studio" class="media-studio" aria-labelledby="media-title">
+    <h2 class="group" id="media-title">Audio & video creation studio</h2>
+    <div class="assistant-panel">
+      <p class="assistant-muted">Prepare a text-to-audio or text-to-video request. Browser speech synthesis can read the assistant's final answer aloud. Generated media files require a separately deployed secure provider endpoint.</p>
+      <form id="media-form">
+        <div class="media-grid">
+          <div><label for="media-kind">Output type</label><select id="media-kind"><option value="audio">Audio generation</option><option value="video">Video generation</option></select></div>
+          <div><label for="media-prompt">Describe the media</label><textarea id="media-prompt" rows="3" maxlength="3000" placeholder="Describe the narration, scene, style, duration and format…" required></textarea></div>
+        </div>
+        <div class="assistant-actions"><button class="assistant-btn primary" type="submit">Create media</button><a class="assistant-btn" href="https://fal.ai/" target="_blank" rel="noopener noreferrer">Explore media provider</a></div>
+      </form>
+      <div class="media-output" id="media-output" role="status" aria-live="polite">Media output will appear here after a provider endpoint is connected.</div>
+      <div class="media-note">Security: do not add provider API keys to this public repository. Configure a server-side proxy and set <code>window.AMER_MEDIA_CONFIG.endpoint</code> only after it is deployed. See <a href="/media-studio/README.md">the integration contract</a>.</div>
     </div>
   </section>
 
@@ -1958,5 +2034,6 @@ render('');
 </script>
   <script src="/site-interactions.js?v=1" defer></script>
   <script src="/landing-studio.js?v=1" defer></script>
+  <script src="/smart-assistant.js?v=1" defer></script>
 </body>
 </html>
