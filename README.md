@@ -125,3 +125,10 @@ The source and workflow checks are committed. The command palette now restores f
 
 - **[Aurora & Boot Artwork Gallery](https://amerhwitat.github.io/artwork/chimera-aurora/):** published SVG artwork for Aurora desktop, library, installer, Jasper, Spit Fire and boot splash.
 - [Published artwork source manifest](assets/wallpapers/chimera-artwork-publication-manifest.json) records source paths and source blob revisions. Artwork publication is separate from native ISO/runtime acceptance.
+
+## Interactive Smart Assistant and Media Studio
+
+- **Smart assistant:** [homepage assistant](https://amerhwitat.github.io/#assistant) loads the reviewed JSON knowledge database and the trained character-level RNN checkpoint. It performs local retrieval, uses RNN likelihood as a minor tie-breaker, and displays source summaries separately from live Wikipedia search results. This is retrieval, not LLM free-form generation.
+- **Controls:** processing stages are visible; Stop pauses, Continue resumes, Abort cancels. Session chat history is kept in browser `sessionStorage` and can be exported to JSON; it is not uploaded.
+- **Media studio:** [audio/video workspace](https://amerhwitat.github.io/#media-studio) includes browser speech synthesis and a provider adapter. Actual generated media files require a separately deployed secure backend; GitHub Pages cannot host that backend or safely store provider credentials. See [media integration contract](media-studio/README.md).
+- **Validation:** `node --check smart-assistant.js` and `python3 scripts/check_smart_assistant.py` run in the Pages workflow.
