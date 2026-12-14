@@ -458,8 +458,9 @@ footer{border-top:1px solid var(--stroke);margin-top:46px;padding:26px 0 44px;co
           <div><label for="media-kind">Output type</label><select id="media-kind"><option value="audio">Audio generation</option><option value="video">Video generation</option></select></div>
           <div><label for="media-prompt">Describe the media</label><textarea id="media-prompt" rows="3" maxlength="3000" placeholder="Describe the narration, scene, style, duration and format…" required></textarea></div>
         </div>
-        <div class="assistant-actions"><button class="assistant-btn primary" type="submit">Create media</button><a class="assistant-btn" href="https://fal.ai/" target="_blank" rel="noopener noreferrer">Explore media provider</a></div>
+        <div class="assistant-actions"><button class="assistant-btn primary" type="submit">Create media</button><button class="assistant-btn" type="button" id="media-stop" disabled>Stop waiting</button><a class="assistant-btn" href="https://fal.ai/" target="_blank" rel="noopener noreferrer">Explore media provider</a></div>
       </form>
+      <div class="assistant-status-line" id="media-status" role="status" aria-live="polite">Ready</div>
       <div class="media-output" id="media-output" role="status" aria-live="polite">Media output will appear here after a provider endpoint is connected.</div>
       <div class="media-note">Security: do not add provider API keys to this public repository. Configure a server-side proxy and set <code>window.AMER_MEDIA_CONFIG.endpoint</code> only after it is deployed. See <a href="/media-studio/README.md">the integration contract</a>.</div>
     </div>
@@ -2034,6 +2035,7 @@ render('');
 </script>
   <script src="/site-interactions.js?v=1" defer></script>
   <script src="/landing-studio.js?v=1" defer></script>
+  <script src="/media-config.js?v=1" defer></script>
   <script src="/smart-assistant.js?v=1" defer></script>
 </body>
 </html>
