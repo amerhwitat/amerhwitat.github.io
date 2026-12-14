@@ -25,6 +25,33 @@ $("assistant-abort").onclick=()=>{const j=S.job;if(j&&!j.finished){j.cancelled=t
 $("assistant-export").onclick=exportJSON;$("assistant-clear").onclick=()=>{S.history=[];save();$("assistant-status").textContent="Temporary session history cleared"};
 $("assistant-speak").onclick=()=>{if(!S.last)return; if(!("speechSynthesis"in window)){$("assistant-status").textContent="Speech synthesis unsupported";return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(S.last);u.lang=document.documentElement.lang==="ar"?"ar":"en";speechSynthesis.speak(u)};
 $("assistant-stop-speech").onclick=()=>{if("speechSynthesis"in window)speechSynthesis.cancel()};
-$("media-form").addEventListener("submit",async e=>{e.preventDefault();const kind=$("media-kind").value,prompt=$("media-prompt").value.trim(),out=$("media-output"),endpoint=window.AMER_MEDIA_CONFIG?.endpoint;if(!prompt)return;out.textContent="Preparing "+kind+" generation…";if(!endpoint){out.textContent="Provider not connected. Deploy a secure server-side media endpoint and set window.AMER_MEDIA_CONFIG.endpoint. Do not expose provider API keys in this static site.";return}try{const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,prompt,site:"amerhwitat.github.io"})});if(!r.ok)throw Error("Media API HTTP "+r.status);const d=await r.json();if(!d.url)throw Error("No media URL returned");const u=new URL(d.url,location.href);if(!["https:","http:"].includes(u.protocol))throw Error("Invalid media URL");out.textContent="Generated · "+(d.model||"provider");const m=document.createElement(kind==="video"?"video":"audio");m.controls=true;m.src=u.href;if(kind==="video")m.playsInline=true;out.append(m);const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open generated file";out.append(a)}catch(e){out.textContent="Generation failed: "+e.message}});
+let mediaController=null;
+$("media-stop").addEventListener("click",()=>{mediaController?.abort();$("media-status").textContent="Media wait cancelled. The provider job may continue remotely."});
+$("media-form").addEventListener("submit",async e=>{
+ e.preventDefault();const kind=$("media-kind").value,prompt=$("media-prompt").value.trim(),out=$("media-output"),status=$("media-status"),endpoint=window.AMER_MEDIA_CONFIG?.endpoint;
+ if(!prompt)return;if(!endpoint){out.textContent="Media service is not connected. Deploy workers/media-api, configure its FAL_KEY secret, and set window.AMER_MEDIA_CONFIG.endpoint to its /api/generate URL.";return}
+ mediaController?.abort();mediaController=new AbortController();const signal=mediaController.signal;$("media-stop").disabled=false;out.textContent="Submitting "+kind+" generation…";status.textContent="Connecting to secure media service";
+ try{
+  const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,prompt,site:"amerhwitat.github.io"}),signal});
+  const d=await r.json();if(!r.ok)throw Error(d.error||"Media API HTTP "+r.status);
+  if(!d.request_id||!d.status_url||!d.response_url)throw Error("The media service returned incomplete job handles");
+  status.textContent="Queued · "+d.request_id;out.textContent="Generation is running. You can cancel waiting; the provider may continue processing.";
+  let finished=false;
+  while(!finished){
+   await new Promise((resolve,reject)=>{const t=setTimeout(resolve,3000);signal.addEventListener("abort",()=>{clearTimeout(t);reject(new DOMException("Aborted","AbortError"))},{once:true})});
+   const u=new URL("/api/status",endpoint);u.searchParams.set("kind",kind);u.searchParams.set("status_url",d.status_url);u.searchParams.set("response_url",d.response_url);
+   const check=await fetch(u,{signal});const value=await check.json();if(!check.ok)throw Error(value.error||"Status HTTP "+check.status);
+   if(value.status==="COMPLETED"){
+    const mediaUrl=new URL(value.url);if(mediaUrl.protocol!=="https:")throw Error("Media URL must use HTTPS");
+    out.textContent="Generated successfully · "+(value.model||d.endpoint);
+    const media=document.createElement(kind==="video"?"video":"audio");media.controls=true;media.preload="metadata";media.src=mediaUrl.href;if(kind==="video")media.playsInline=true;out.append(media);
+    const link=document.createElement("a");link.href=mediaUrl.href;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open generated "+kind;out.append(link);
+    status.textContent="Completed · "+d.request_id;finished=true;
+   }else if(value.status==="FAILED")throw Error(value.error||"Generation failed");
+   else status.textContent="Provider status · "+(value.status||"IN_PROGRESS")+(value.queue_position!=null?" · queue position "+value.queue_position:"");
+  }
+ }catch(error){if(error.name==="AbortError"){status.textContent="Stopped waiting";out.textContent="The browser stopped waiting. This does not guarantee that the remote provider job was cancelled."}else{status.textContent="Generation failed";out.textContent=error.message}}
+ finally{$("media-stop").disabled=true;mediaController=null}
+});
 $("assistant-model-state").textContent="Local knowledge assistant ready";$("assistant-status").textContent="Chat history is temporary and stays in this browser tab";controls();
 })();
