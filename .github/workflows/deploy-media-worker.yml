@@ -1,0 +1,79 @@
+name: Deploy media API Worker
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "workers/media-api/**"
+      - ".github/workflows/deploy-media-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: media-worker-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && secrets.FAL_KEY != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy media Worker and bind provider credential as a secret
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/media-api
+          secrets: |
+            FAL_KEY
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+      - name: Configure the public site endpoint and trigger Pages deployment
+        uses: actions/github-script@v7
+        env:
+          WORKER_URL: ${{ steps.deploy.outputs.deployment-url }}
+        with:
+          script: |
+            const workerUrl = (process.env.WORKER_URL || "").replace(/\\/$/, "");
+            if (!/^https:\\/\\/[a-z0-9-]+\\.workers\\.dev$/i.test(workerUrl)) {
+              core.setFailed("Worker deployment did not return a valid workers.dev URL; refusing to publish an unverified endpoint.");
+              return;
+            }
+            const { data: file } = await github.rest.repos.getContent({
+              owner: context.repo.owner, repo: context.repo.repo, path: "media-config.js", ref: "main"
+            });
+            const current = Buffer.from(file.content, "base64").toString("utf8");
+            const next = current.replace(/endpoint:\\s*["'][^"']*["']/, `endpoint: "${workerUrl}/api/generate"`);
+            if (next === current) {
+              core.setFailed("Could not locate the media endpoint setting; no file was changed.");
+              return;
+            }
+            await github.rest.repos.createOrUpdateFileContents({
+              owner: context.repo.owner, repo: context.repo.repo, path: "media-config.js",
+              message: "chore(media): configure deployed Worker endpoint",
+              content: Buffer.from(next, "utf8").toString("base64"),
+              sha: file.sha,
+              branch: "main"
+            });
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner, repo: context.repo.repo,
+              workflow_id: "pages.yml", ref: "main"
+            });
+            core.summary.addHeading("Media API deployed");
+            core.summary.addLink("Worker endpoint", workerUrl + "/api/generate");
+            core.summary.addRaw("Updated media-config.js and dispatched GitHub Pages publication.");
+            await core.summary.write();
+
+  credentials-required:
+    if: ${{ secrets.CLOUDFLARE_API_TOKEN == '' || secrets.CLOUDFLARE_ACCOUNT_ID == '' || secrets.FAL_KEY == '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain deployment prerequisites
+        run: |
+          echo "::notice title=Media Worker not deployed::Configure CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, and FAL_KEY as GitHub Actions secrets, then run this workflow again."
+          echo "No credential values are stored in the repository."
