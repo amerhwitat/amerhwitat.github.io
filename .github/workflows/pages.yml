@@ -72,6 +72,8 @@ jobs:
       - name: Validate smart assistant, local RNN checkpoint, and media UI
         run: |
           node --check smart-assistant.js
+          node --check media-config.js
+          node --check workers/media-api/index.js
           python3 scripts/check_smart_assistant.py
       - name: Test shared asset cache-busting and injection
         run: python3 -m unittest scripts/test_version_shared_assets.py
