@@ -22,7 +22,8 @@ $("assistant-form").addEventListener("submit",e=>{e.preventDefault();ask($("assi
 $("assistant-stop").onclick=()=>{const j=S.job;if(j&&!j.finished){j.paused=true;j.controller?.abort();$("assistant-status").textContent="Pausing";controls()}};
 $("assistant-continue").onclick=()=>{if(S.job?.paused)run(S.job)};
 $("assistant-abort").onclick=()=>{const j=S.job;if(j&&!j.finished){j.cancelled=true;j.controller?.abort();$("assistant-status").textContent="Aborted";say(msg("assistant","Request aborted"),"Cancelled by user; no completed answer was saved.");controls()}};
-$("assistant-export").onclick=exportJSON;$("assistant-clear").onclick=()=>{S.history=[];save();$("assistant-status").textContent="Temporary session history cleared"};
+$("assistant-export").onclick=exportJSON;$("assistant-clear").onclick=()=>{S.history=[];save();$("assistant-messages").innerHTML="";say(msg("assistant","Session cleared"),"Temporary chat history was cleared from this browser tab.");$("assistant-status").textContent="Temporary session history cleared"};
+for(const item of S.history){say(msg("user","Saved question"),item.question);say(msg("assistant","Saved answer · session"),item.answer)}
 $("assistant-speak").onclick=()=>{if(!S.last)return; if(!("speechSynthesis"in window)){$("assistant-status").textContent="Speech synthesis unsupported";return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(S.last);u.lang=document.documentElement.lang==="ar"?"ar":"en";speechSynthesis.speak(u)};
 $("assistant-stop-speech").onclick=()=>{if("speechSynthesis"in window)speechSynthesis.cancel()};
 let mediaController=null;
