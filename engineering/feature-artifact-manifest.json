@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "project": "amerhwitat.github.io",
+  "edition": "public-project-web-and-downloads",
+  "status": "scaffold-only",
+  "artifacts": [
+    {
+      "name": "github-pages-site",
+      "formats": [
+        "static-site"
+      ],
+      "gate": "link, catalog, accessibility and pages deployment checks"
+    },
+    {
+      "name": "download-index",
+      "formats": [
+        "html",
+        "json"
+      ],
+      "gate": "every artifact has source run, expiry, SHA-256 and release status"
+    }
+  ],
+  "features": [
+    [
+      "project-hub",
+      "repository and app discovery",
+      "validate links and ownership"
+    ],
+    [
+      "downloads-wallpapers",
+      "artifact index and wallpaper gallery",
+      "temporary CI outputs visibly distinguished from signed releases"
+    ],
+    [
+      "desktop-evolution",
+      "interactive desktop feature planner",
+      "planner output must not imply native OS implementation"
+    ],
+    [
+      "portfolio-migration",
+      "filterable GUI migration dashboard",
+      "inventory linked to source repos and verification states"
+    ],
+    [
+      "project-apps",
+      "Aurora, Marine, FreeWin11 and app pages",
+      "broken-link and route tests"
+    ],
+    [
+      "search-and-assistant",
+      "search index and site assistant assets",
+      "privacy, source provenance and graceful no-JS fallback"
+    ],
+    [
+      "accessibility",
+      "keyboard, contrast, responsive and reduced-motion behavior",
+      "automated checks plus manual audit"
+    ],
+    [
+      "publishing",
+      "Pages build, sitemap and robots",
+      "validate canonical URLs and deployment output"
+    ]
+  ],
+  "acceptance": [
+    "Pages workflow succeeds",
+    "All internal links resolve",
+    "Downloads metadata validates and checksums verify",
+    "Accessibility and responsive smoke tests pass"
+  ],
+  "security": [
+    "No credentials in static assets",
+    "No unsigned artifact presented as verified release"
+  ]
+}
